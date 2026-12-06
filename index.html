@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talvex Automations — Automations, Dashboards &amp; Open-Source Systems for Local Businesses</title>
+<meta name="description" content="Talvex Automations builds automations, dashboards and open-source software for local businesses. Software costs kept minimal — and you own everything.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 36 L480 424 L362 424 L256 292 L150 424 L32 424 Z' fill='%230f2a44'/%3E%3Cpath d='M178 172 L334 172 L361 218 L282 218 L282 312 L230 312 L230 218 L151 218 Z' fill='white'/%3E%3Cpath d='M256 330 L308 424 H204 Z' fill='%2314b8a6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#1e293b; --ink2:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --indigo:#4f46e5; --indigo2:#6366f1; --indigo-soft:#eef2ff; --violet:#8b5cf6;
+    --sky:#0ea5e9; --green:#10b981; --amber:#f59e0b; --red:#ef4444;
+    --grad:linear-gradient(135deg,#4f46e5 0%,#7c5cff 100%);
+    --grad2:linear-gradient(135deg,#0ea5e9 0%,#6366f1 100%);
+    --shadow-sm:0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.06);
+    --shadow-md:0 8px 24px rgba(79,70,229,.10), 0 2px 6px rgba(15,23,42,.05);
+    --shadow-lg:0 20px 50px rgba(15,23,42,.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); line-height:1.65; font-size:16px; background:var(--bg); overflow-x:hidden;}
+  a{color:var(--indigo); text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+
+  /* BUTTONS */
+  .btn{display:inline-block; background:var(--grad); color:#fff; padding:12px 24px; border-radius:10px; font-weight:700; font-size:14.5px;
+       border:none; cursor:pointer; font-family:inherit; box-shadow:0 6px 16px rgba(79,70,229,.28);
+       transition:transform .16s, box-shadow .16s, filter .16s;}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(79,70,229,.34); filter:brightness(1.06); color:#fff;}
+  .btn.ghost{background:#fff; color:var(--indigo); border:1.5px solid #c7d2fe; box-shadow:var(--shadow-sm);}
+  .btn.ghost:hover{border-color:var(--indigo); box-shadow:var(--shadow-md);}
+  .btn.sm{padding:8px 16px; font-size:13px;}
+  .btn:disabled{opacity:.55; cursor:default; transform:none; box-shadow:none; filter:none;}
+
+  /* NAV */
+  nav{position:sticky; top:0; z-index:60; background:rgba(255,255,255,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line);}
+  .nav-in{display:flex; align-items:center; justify-content:space-between; padding:11px 0;}
+  .brand{display:flex; align-items:center; gap:11px;}
+  .brand .b-name{font-size:18.5px; font-weight:800; color:var(--ink2); letter-spacing:-.3px;}
+  .nav-links{display:flex; gap:20px; align-items:center;}
+  .nav-links a{color:#475569; font-weight:600; font-size:14px; position:relative;}
+  .nav-links a:not(.btn)::after{content:""; position:absolute; left:0; bottom:-5px; height:2.5px; width:0; border-radius:2px; background:var(--grad); transition:width .22s;}
+  .nav-links a:not(.btn):hover::after{width:100%; color:var(--indigo);}
+  .nav-mail{font-size:12.5px; font-weight:600; color:var(--muted);}
+  @media(max-width:920px){ .nav-links a:not(.btn), .nav-mail{display:none;} }
+
+  /* LOGO — sleek monogram */
+  .logo-tile{width:40px; height:40px; display:block; cursor:pointer; overflow:visible;
+    transition:transform .25s cubic-bezier(.34,1.4,.64,1);}
+  .brand:hover .logo-tile{transform:translateY(-2px) scale(1.08) rotate(-2deg);}
+
+  /* HERO */
+  .hero{position:relative; overflow:hidden; padding:84px 0 72px;
+    background:linear-gradient(180deg,#eef2ff 0%,rgba(245,247,251,0) 90%);}
+  .hero .blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:.5;}
+  .hero .b1{width:420px; height:420px; background:radial-gradient(circle,#c7d2fe,transparent 70%); top:-140px; right:-80px;}
+  .hero .b2{width:340px; height:340px; background:radial-gradient(circle,#ddd6fe,transparent 70%); bottom:-140px; left:-90px;}
+  .hero-in{position:relative; z-index:2;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid #e0e7ff; color:var(--indigo);
+    font-size:12px; font-weight:700; letter-spacing:.06em; padding:6px 14px; border-radius:999px; box-shadow:var(--shadow-sm); margin-bottom:20px;}
+  .eyebrow .pip{width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px #d1fae5;}
+  .hero h1{font-size:47px; line-height:1.12; font-weight:800; letter-spacing:-1.2px; color:var(--ink2); max-width:820px;}
+  .hero h1 .hl{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .hero p.sub{font-size:18px; color:#475569; margin:20px 0 30px; max-width:660px;}
+  .hero .cta-row{display:flex; gap:13px; flex-wrap:wrap; align-items:center;}
+  .hero .mail-chip{display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line);
+    padding:11px 18px; border-radius:10px; font-size:13.5px; font-weight:600; color:var(--ink); box-shadow:var(--shadow-sm);}
+  .mail-chip svg{flex-shrink:0;}
+  .trust{display:flex; gap:26px; flex-wrap:wrap; margin-top:40px;}
+  .trust span{font-size:13.5px; color:#475569; display:flex; align-items:center; gap:8px; font-weight:500;}
+  .trust .dot{width:7px; height:7px; border-radius:50%; background:var(--indigo2);}
+  @media(max-width:720px){ .hero{padding:56px 0 48px;} .hero h1{font-size:31px; letter-spacing:-.6px;} .hero p.sub{font-size:16px;} }
+
+  /* CAPABILITY STRIP */
+  .cap-strip{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .cap-in{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:18px 0;}
+  .cap{display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:.04em; color:#475569; text-transform:uppercase;}
+  .cap .ic{width:34px; height:34px; border-radius:9px; background:var(--indigo-soft); display:flex; align-items:center; justify-content:center;}
+
+  /* SECTIONS */
+  section{padding:78px 0;}
+  .sec-label{font-size:12px; letter-spacing:.2em; text-transform:uppercase; font-weight:800; color:var(--indigo); margin-bottom:12px;}
+  h2{font-size:32px; color:var(--ink2); font-weight:800; letter-spacing:-.6px; margin-bottom:14px;}
+  .sec-intro{font-size:16.5px; color:var(--muted); max-width:720px; margin-bottom:38px;}
+  .grid{display:grid; gap:18px;}
+  .g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:880px){ .g3{grid-template-columns:1fr 1fr;} }
+  @media(max-width:600px){ .g2,.g3{grid-template-columns:1fr;} }
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:27px; transition:transform .18s, box-shadow .18s, border-color .18s;}
+  .card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:#c7d2fe;}
+  .card h3{font-size:18px; color:var(--ink2); margin-bottom:10px;}
+  .card p{color:var(--muted); font-size:14.5px;}
+  .card ul{margin:12px 0 0 18px; color:var(--muted); font-size:14px;}
+  .card li{margin-bottom:5px;}
+  .card .price{margin-top:15px; font-size:12.5px; font-weight:700; color:var(--indigo); letter-spacing:.02em;}
+  .card .ic-lg{width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+  .card.flag{border:1.5px solid #c7d2fe; background:linear-gradient(180deg,#faf9ff,#fff);}
+  .flag-tag{position:absolute; top:0; left:24px; background:var(--grad); color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:4px 13px; border-radius:0 0 10px 10px;}
+  .card.flag{position:relative;}
+
+  /* GUARANTEE */
+  .guarantee{background:linear-gradient(180deg,#eef2ff,#f5f7fb);}
+  .g-card{background:#fff; border:1px solid #e0e7ff; border-radius:15px; padding:25px; transition:transform .18s, box-shadow .18s;}
+  .g-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md);}
+  .g-card h3{font-size:16.5px; color:var(--ink2); margin-bottom:8px;}
+  .g-card p{color:var(--muted); font-size:14px;}
+  .g-card .ic-lg{width:42px; height:42px; border-radius:11px; background:var(--indigo-soft); display:flex; align-items:center; justify-content:center; margin-bottom:13px;}
+  .tco{margin-top:32px; background:#fff; border:1px solid #e0e7ff; border-radius:15px; padding:24px 28px; display:flex; justify-content:space-around; gap:18px; flex-wrap:wrap;}
+  .tco .item{text-align:center; max-width:230px;}
+  .tco .big{font-size:19px; font-weight:800; color:var(--indigo);}
+  .tco .lbl{font-size:12.5px; color:var(--muted); margin-top:4px;}
+
+  /* PROCESS */
+  .steps{counter-reset:step; display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  @media(max-width:880px){ .steps{grid-template-columns:1fr 1fr;} }
+  @media(max-width:520px){ .steps{grid-template-columns:1fr;} }
+  .step{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:26px 22px 22px; position:relative; transition:transform .18s, box-shadow .18s;}
+  .step:hover{transform:translateY(-4px); box-shadow:var(--shadow-md);}
+  .step::before{counter-increment:step; content:counter(step); position:absolute; top:-15px; left:20px; width:32px; height:32px;
+    background:var(--grad); color:#fff; font-weight:800; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:14.5px;
+    box-shadow:0 6px 14px rgba(79,70,229,.3);}
+  .step h3{font-size:15px; margin-bottom:6px;}
+  .step p{font-size:13.5px; color:var(--muted);}
+
+  /* WORK — snapshot grid */
+  .work{background:var(--bg);}
+  .attrib{background:#fff; border:1px solid var(--line); border-left:4px solid var(--indigo); border-radius:0 12px 12px 0;
+    padding:16px 20px; font-size:13.5px; color:var(--muted); margin-bottom:34px;}
+  .attrib b{color:var(--ink);}
+  .snap-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media(max-width:920px){ .snap-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:600px){ .snap-grid{grid-template-columns:1fr;} }
+  .snap{background:#fff; border:1px solid var(--line); border-radius:15px; overflow:hidden; cursor:pointer;
+    transition:transform .18s, box-shadow .18s, border-color .18s; text-align:left; font-family:inherit;}
+  .snap:hover{transform:translateY(-5px); box-shadow:var(--shadow-lg); border-color:#c7d2fe;}
+  .snap-thumb{height:132px; padding:13px; position:relative; overflow:hidden;}
+  .snap-thumb .win{background:#fff; border-radius:8px; height:100%; box-shadow:0 4px 12px rgba(15,23,42,.12); padding:8px;}
+  .snap-thumb .win .wb{display:flex; gap:4px; margin-bottom:7px;}
+  .snap-thumb .win .wb i{width:6px; height:6px; border-radius:50%; background:#cbd5e1;}
+  .snap-thumb .row{height:6px; border-radius:3px; background:#e2e8f0; margin-bottom:5px;}
+  .snap-thumb .row.a{width:82%;} .snap-thumb .row.b{width:58%;} .snap-thumb .row.c{width:70%;}
+  .snap-thumb .chart{height:38px; border-radius:6px; margin-top:6px;}
+  .snap-body{padding:16px 18px 18px;}
+  .snap .tag{display:inline-block; font-size:9.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--indigo);
+    background:var(--indigo-soft); padding:3px 10px; border-radius:999px; margin-bottom:8px;}
+  .snap h4{font-size:15px; color:var(--ink2); margin-bottom:5px;}
+  .snap p{font-size:12.6px; color:var(--muted); line-height:1.5; min-height:38px;}
+  .snap .open{margin-top:10px; font-size:12.5px; font-weight:700; color:var(--indigo); display:flex; align-items:center; gap:6px;}
+  .snap .open .arr{transition:transform .18s;}
+  .snap:hover .open .arr{transform:translateX(4px);}
+
+  /* CASE DETAIL (lives in vault, moves into modal) */
+  #vault{display:none;}
+  .case{padding:4px 2px;}
+  .case-head{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:flex-start; margin-bottom:18px;}
+  .case-head .t .tag{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    background:var(--grad); padding:3px 11px; border-radius:999px; margin-bottom:8px;}
+  .case-head h3{font-size:22px; letter-spacing:-.3px; color:var(--ink2);}
+  .case-head .client{font-size:13px; color:var(--muted); margin-top:4px;}
+  .stack{display:flex; gap:6px; flex-wrap:wrap;}
+  .stack .s{font-size:10.5px; font-weight:700; background:#eef2ff; color:var(--indigo); padding:3px 10px; border-radius:999px;}
+  .case-text{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:22px;}
+  @media(max-width:820px){ .case-text{grid-template-columns:1fr;} }
+  .case-text h4{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--indigo); margin:14px 0 7px; font-weight:800;}
+  .case-text h4:first-child{margin-top:0;}
+  .case-text p{font-size:14px; color:var(--muted);}
+  .case-text ul{margin:6px 0 0 18px; font-size:13.5px; color:var(--muted);}
+  .case-text li{margin-bottom:5px;}
+
+  /* MODAL */
+  .modal{position:fixed; inset:0; z-index:100; display:none;}
+  .modal.open{display:block;}
+  .modal-bg{position:absolute; inset:0; background:rgba(15,23,42,.55); backdrop-filter:blur(5px);}
+  .modal-panel{position:relative; max-width:1060px; margin:3.2vh auto; background:#fff; border-radius:18px;
+    max-height:93vh; overflow-y:auto; box-shadow:0 40px 90px rgba(15,23,42,.35);}
+  .modal-close{position:sticky; top:12px; float:right; margin:12px 14px 0 0; z-index:5; width:38px; height:38px; border-radius:10px;
+    border:1px solid var(--line); background:#fff; color:var(--muted); font-size:19px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:all .15s;}
+  .modal-close:hover{background:var(--ink2); color:#fff; border-color:var(--ink2);}
+  .modal-body{padding:34px 38px 42px;}
+  @media(max-width:600px){ .modal-body{padding:22px 16px 32px;} }
+  .gate-strip{display:flex; align-items:center; gap:9px; background:var(--indigo-soft); border:1px dashed #a5b4fc;
+    border-radius:10px; padding:11px 14px; font-size:11.5px; color:#3730a3; margin-top:12px; flex-wrap:wrap;}
+  .gate-strip a{color:var(--indigo); font-weight:800;}
+  .note{font-size:10.5px; color:#94a3b8; margin-top:10px; line-height:1.55;}
+  .center{text-align:center;}
+
+  /* WIDGET COMMONS (light app chrome — real Apps-Script look) */
+  .widget{background:#f1f5f9; border:1px solid var(--line); border-radius:14px; padding:16px;}
+  .widget-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;}
+  .widget-head .w-title{font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:#475569;}
+  .sample{font-size:8.5px; letter-spacing:.13em; text-transform:uppercase; font-weight:800; color:#fff; background:var(--amber); padding:3px 10px; border-radius:999px;}
+  .app{background:#fff; border:1px solid var(--line); border-radius:11px; overflow:hidden; box-shadow:var(--shadow-sm);}
+  .app-bar{display:flex; align-items:center; gap:7px; padding:8px 12px; background:#f8fafc; border-bottom:1px solid var(--line);}
+  .app-bar .d{width:9px; height:9px; border-radius:50%;}
+  .app-bar .d1{background:#f87171;} .app-bar .d2{background:#fbbf24;} .app-bar .d3{background:#34d399;}
+  .app-bar .t{margin-left:8px; font-size:10.5px; color:#64748b; font-weight:600;}
+  .app-body{padding:15px;}
+
+  /* light widget internals */
+  .kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:13px;}
+  .kpi{background:#fff; border:1px solid var(--line); border-radius:10px; padding:11px 13px;}
+  .kpi .k{font-size:17px; font-weight:800; color:var(--ink2);}
+  .kpi .l{font-size:9px; color:#94a3b8; text-transform:uppercase; letter-spacing:.08em; margin-top:2px;}
+  .kpi .d{font-size:10px; margin-top:3px; font-weight:700;}
+  .kpi .d.up{color:var(--green);} .kpi .d.down{color:var(--red);}
+  .panel{background:#fff; border:1px solid var(--line); border-radius:10px; padding:13px 15px; margin-bottom:11px;}
+  .panel .ph{font-size:11px; font-weight:800; color:var(--ink2); margin-bottom:10px;}
+  .p-row{display:grid; grid-template-columns:112px 1fr 58px; gap:9px; align-items:center; font-size:10.5px; margin-bottom:7px;}
+  .p-row .lbl{color:#94a3b8;}
+  .p-track{background:#eef2f7; border-radius:5px; height:10px; overflow:hidden;}
+  .p-fill{height:100%; border-radius:5px; background:var(--indigo2); transition:width .7s cubic-bezier(.22,1,.36,1);}
+  .p-fill.g{background:var(--green);} .p-fill.o{background:var(--amber);} .p-fill.r{background:var(--red);} .p-fill.s{background:var(--sky);}
+  .p-row .val{text-align:right; font-weight:700; color:var(--ink2);}
+  .l-tbl{width:100%; border-collapse:collapse; font-size:10.5px;}
+  .l-tbl th{text-align:left; color:#64748b; font-weight:700; padding:6px 8px; border-bottom:1.5px solid var(--line); font-size:8.5px; text-transform:uppercase; letter-spacing:.07em;}
+  .l-tbl td{padding:7px 8px; border-bottom:1px solid #f1f5f9; color:var(--ink);}
+  .l-tbl tr:hover td{background:#f8fafc;}
+  .l-badge{display:inline-block; font-size:8.5px; font-weight:800; padding:2px 8px; border-radius:999px;}
+  .lb-green{background:#d1fae5; color:#065f46;} .lb-amber{background:#fef3c7; color:#92400e;} .lb-red{background:#fee2e2; color:#991b1b;} .lb-blue{background:#dbeafe; color:#1e40af;} .lb-gray{background:#e2e8f0; color:#475569;}
+  .tab{font-size:11px; font-weight:700; color:#64748b; background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 13px; cursor:pointer; font-family:inherit; transition:all .15s;}
+  .tab:hover{border-color:var(--indigo2); color:var(--indigo);}
+  .tab.active{background:var(--indigo); color:#fff; border-color:var(--indigo); box-shadow:0 4px 10px rgba(79,70,229,.25);}
+  .chip{font-size:10.5px; font-weight:700; color:#64748b; background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; font-family:inherit; transition:all .15s;}
+  .chip:hover{border-color:var(--indigo2); color:var(--indigo);}
+  .chip.active{background:var(--indigo); color:#fff; border-color:var(--indigo);}
+  .kanban{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
+  .kcol{background:#f8fafc; border:1px solid var(--line); border-radius:9px; padding:9px;}
+  .kcol .h{font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; color:#94a3b8; font-weight:800; margin-bottom:7px;}
+  .kcard{background:#fff; border:1px solid var(--line); border-radius:7px; padding:8px 9px; margin-bottom:6px; font-size:10.5px; transition:transform .15s, box-shadow .15s;}
+  .kcard:hover{transform:translateX(3px); box-shadow:var(--shadow-sm);}
+  .kcard b{color:var(--ink2); display:block; font-size:11px;}
+  .kcard span{color:#94a3b8;}
+  .donut-wrap{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .legend{font-size:9.5px; color:#64748b;}
+  .legend .li{display:flex; align-items:center; gap:6px; margin-bottom:5px;}
+  .legend .sw{width:9px; height:9px; border-radius:3px;}
+  .funnel-step{margin-bottom:9px;}
+  .funnel-step .ft{display:flex; justify-content:space-between; font-size:10.5px; color:#64748b; margin-bottom:3px;}
+  .funnel-step .ft b{color:var(--ink2);}
+  .funnel-bar{height:14px; border-radius:5px; background:var(--grad);}
+  .slides{display:grid; grid-template-columns:repeat(5,1fr); gap:7px;}
+  .slide{aspect-ratio:16/10; background:#fff; border:1px solid var(--line); border-radius:6px; padding:7px; font-size:7.5px; color:#475569; opacity:.3; transition:opacity .3s, transform .3s, box-shadow .3s;}
+  .slide.show{opacity:1; transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:var(--indigo2);}
+  .slide .n{font-size:8px; font-weight:800; color:var(--indigo);}
+  .slider-row{margin-bottom:13px;}
+  .slider-row label{display:flex; justify-content:space-between; font-size:11px; color:#64748b; margin-bottom:5px;}
+  .slider-row label b{color:var(--ink2);}
+  input[type=range]{width:100%; accent-color:var(--indigo);}
+  .calc-out{background:#fff; border:1px solid var(--line); border-radius:10px; padding:13px 15px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  .calc-out .c .k{font-size:16px; font-weight:800; color:var(--indigo);}
+  .calc-out .c .l{font-size:9px; color:#94a3b8; text-transform:uppercase; letter-spacing:.08em;}
+  .log{background:#0f172a; border-radius:9px; padding:10px 12px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:9.5px; color:#7dd3fc; min-height:64px; line-height:1.8;}
+  .fb-item{background:#fff; border:1px solid var(--line); border-radius:9px; padding:9px 11px; margin-bottom:7px; font-size:10.5px;}
+  .fb-item .txt{color:#475569; font-style:italic;}
+  .fb-item .out{margin-top:5px; display:flex; gap:7px; align-items:center; flex-wrap:wrap;}
+  .sent-track{width:80px; height:6px; background:#eef2f7; border-radius:4px; overflow:hidden;}
+  .sent-fill{height:100%; border-radius:4px; background:var(--green); width:0; transition:width .6s;}
+
+  /* CRD CONSOLE — real look: light slate + indigo, Google-Charts feel */
+  .crd-app{background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow-sm);}
+  .crd-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px;
+    background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap;}
+  .crd-logo{font-size:13px; font-weight:800; color:var(--ink2);}
+  .crd-logo sub{font-size:8px; color:var(--indigo); letter-spacing:.16em; text-transform:uppercase; margin-left:3px;}
+  .crd-filters{display:flex; gap:8px; flex-wrap:wrap;}
+  .crd-filters select{background:#f8fafc; color:#334155; border:1px solid var(--line); border-radius:7px; padding:5px 9px; font-size:10.5px; font-family:inherit;}
+  .crd-user{width:30px; height:30px; border-radius:50%; background:var(--grad); display:flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:800; color:#fff;}
+  .crd-body{display:flex; min-height:440px;}
+  .crd-side{width:198px; flex-shrink:0; background:#f8fafc; border-right:1px solid var(--line); padding:12px 0; overflow-y:auto;}
+  .crd-sec{font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; color:#94a3b8; font-weight:800; padding:10px 15px 5px;}
+  .crd-item{display:flex; align-items:center; gap:8px; width:100%; text-align:left; background:none; border:none; color:#475569;
+    font-size:11.5px; font-family:inherit; padding:8px 15px; cursor:pointer; border-left:3px solid transparent; transition:all .15s;}
+  .crd-item:hover{background:#eef2ff; color:var(--indigo);}
+  .crd-item.active{background:#e0e7ff; color:var(--indigo); border-left-color:var(--indigo); font-weight:700;}
+  .crd-item .lk{margin-left:auto; font-size:9px; opacity:.7;}
+  .crd-view{flex:1; background:#f8fafc; padding:18px; overflow-y:auto;}
+  .crd-view h5{font-size:14.5px; color:var(--ink2); margin-bottom:2px;}
+  .crd-view .sub{font-size:10.5px; color:#94a3b8; margin-bottom:14px;}
+  .crd-progress{width:110px; height:7px; background:#e2e8f0; border-radius:5px; overflow:hidden;}
+  .crd-prog-fill{height:100%; width:0; border-radius:5px; background:var(--grad); transition:width .5s;}
+  .crd-lock{display:flex; align-items:center; justify-content:center; min-height:390px; text-align:center; padding:24px; position:relative; overflow:hidden;}
+  .crd-lock .blurprev{position:absolute; inset:12px; border-radius:12px; filter:blur(7px); opacity:.5; pointer-events:none;}
+  .crd-lock-inner{position:relative; background:rgba(255,255,255,.96); border:1px solid var(--line); border-radius:14px; padding:26px 30px; max-width:440px; box-shadow:var(--shadow-md);}
+  .crd-lock-inner .lock-icon{font-size:28px;}
+  .crd-lock-inner h5{font-size:15px; color:var(--ink2); margin:8px 0 6px;}
+  .crd-lock-inner p{font-size:12px; color:var(--muted); margin-bottom:14px;}
+  .crd-lock-inner .mini{font-size:10px; color:#94a3b8; margin-top:9px;}
+  .crd-toast{position:absolute; top:12px; right:12px; background:var(--ink2); color:#fff; font-size:10px; padding:7px 12px; border-radius:8px; opacity:0; transition:opacity .25s; pointer-events:none; z-index:5;}
+  .crd-toast.show{opacity:.95;}
+  .chart-svg{width:100%; height:auto; display:block;}
+
+  /* CONTACT */
+  .contact{background:#fff; border-top:1px solid var(--line);}
+  .contact-box{border:1px solid var(--line); border-radius:18px; padding:42px; display:grid; grid-template-columns:1.2fr 1fr; gap:34px; align-items:center; background:linear-gradient(180deg,#faf9ff,#fff);}
+  @media(max-width:720px){ .contact-box{grid-template-columns:1fr; padding:28px;} }
+  .contact ul{margin:16px 0 0 18px; color:var(--muted); font-size:15px;}
+  .contact li{margin-bottom:7px;}
+  .contact .side{text-align:center; border-radius:15px; padding:32px; color:#fff; background:var(--grad); box-shadow:var(--shadow-lg);}
+  .contact .side .lbl{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:#e0e7ff; font-weight:800;}
+  .contact .side .mail{font-size:15.5px; font-weight:700; margin:11px 0 20px; word-break:break-all; color:#fff;}
+  .contact .side .btn{background:#fff; color:var(--indigo); box-shadow:0 8px 20px rgba(15,23,42,.25);}
+  .contact .side .btn:hover{filter:none; background:#eef2ff;}
+
+  footer{background:#fff; border-top:1px solid var(--line); color:var(--muted); padding:26px 0; font-size:13px;}
+  footer .f-in{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center;}
+  footer b{color:var(--ink2);}
+
+  /* REVEAL */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .55s ease, transform .55s ease;}
+  .reveal.visible{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+  svg.ic{width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-2.5px;}
+  svg.ic-b{width:21px; height:21px;}
+  .lock-icon svg{width:30px; height:30px;}
+  .ic-lg svg{width:21px; height:21px;}
+  .cap .ic svg{width:17px; height:17px;}
+  .quote-band{margin-top:30px; background:linear-gradient(120deg,#eef2ff,#f5f3ff); border:1.5px solid #c7d2fe;
+    border-radius:16px; padding:24px 28px; display:flex; gap:20px; align-items:center; flex-wrap:wrap;}
+  .quote-band .qb-ic{width:52px; height:52px; border-radius:14px; background:var(--grad); color:#fff;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(79,70,229,.3); flex-shrink:0;}
+  .quote-band h3{font-size:18.5px; color:var(--ink2); margin-bottom:3px;}
+  .quote-band p{font-size:14px; color:var(--muted); max-width:560px;}
+  .quote-band .btn{margin-left:auto;}
+  @media(max-width:720px){ .quote-band .btn{margin-left:0;} }
+/* ============ PREMIUM POLISH ============ */
+.hero{padding:86px 0 82px;}
+.hero-grid{display:grid; grid-template-columns:1.12fr .88fr; gap:44px; align-items:center;}
+@media(max-width:980px){ .hero-grid{grid-template-columns:1fr; gap:36px;} }
+.hero-vis{position:relative; height:430px;}
+@media(max-width:980px){ .hero-vis{height:370px; max-width:540px;} }
+@media(max-width:560px){ .hero-vis{height:320px;} }
+.mock{position:absolute; background:rgba(255,255,255,.88); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.95);
+  border-radius:18px; box-shadow:0 28px 60px rgba(79,70,229,.20), 0 6px 16px rgba(15,23,42,.08); padding:18px;}
+.mock .mh{display:flex; gap:5px; margin-bottom:12px;}
+.mock .mh i{width:8px; height:8px; border-radius:50%; background:#e2e8f0;}
+.mock .mrow{height:8px; border-radius:4px; background:#eef2f7; margin-bottom:8px;}
+.mock .mtitle{font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#94a3b8; margin-bottom:8px;}
+.mock .mchart{height:78px; border-radius:10px; background:linear-gradient(180deg,#eef2ff,#ffffff); border:1px solid #e0e7ff; margin-top:10px;}
+.mock1{width:80%; top:0; right:0; animation:fl1 7s ease-in-out infinite;}
+.mock2{width:64%; bottom:6px; left:0; animation:fl2 8.5s ease-in-out infinite;}
+.mock3{width:44%; top:46%; right:-2%; padding:15px 17px; animation:fl1 9.5s ease-in-out infinite reverse;}
+@media(max-width:560px){ .mock3{display:none;} }
+@keyframes fl1{0%,100%{transform:translateY(0)} 50%{transform:translateY(-13px)}}
+@keyframes fl2{0%,100%{transform:translateY(0)} 50%{transform:translateY(11px)}}
+.flow-chip{display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:9px; padding:7px 11px; font-size:10.5px; font-weight:700; color:var(--ink); margin-bottom:7px;}
+.flow-chip .st{width:7px; height:7px; border-radius:50%; background:var(--green); flex-shrink:0;}
+.flow-arrow{width:2px; height:11px; background:var(--line); margin:0 0 7px 13px;}
+.kpi-big{font-size:26px; font-weight:800; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; line-height:1.1;}
+.stats-band{padding:36px 0 4px;}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+@media(max-width:760px){ .stats{grid-template-columns:1fr 1fr;} }
+.stat-card{background:#fff; border:1px solid var(--line); border-radius:15px; padding:22px 18px; text-align:center; transition:transform .18s, box-shadow .18s;}
+.stat-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md);}
+.stat-card .n{font-size:32px; font-weight:800; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; line-height:1.1;}
+.stat-card .t{font-size:10.5px; color:var(--muted); letter-spacing:.09em; text-transform:uppercase; font-weight:800; margin-top:6px;}
+.tech-strip{margin:32px 0 0; padding:15px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:#fff; overflow:hidden; white-space:nowrap;}
+.tech-track{display:inline-block; animation:techslide 36s linear infinite; font-size:11px; letter-spacing:.24em; font-weight:800; color:#94a3b8;}
+.tech-track b{color:#475569;}
+.tech-track span{margin:0 14px;}
+@keyframes techslide{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+.bento{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+.bento .card:nth-child(1){grid-column:span 2;}
+.bento .card:nth-child(4){grid-column:span 2;}
+@media(max-width:880px){ .bento{grid-template-columns:1fr 1fr;} .bento .card{grid-column:span 1 !important;} .bento .card:nth-child(1){grid-column:span 2 !important;} }
+@media(max-width:600px){ .bento{grid-template-columns:1fr;} .bento .card:nth-child(1){grid-column:span 1 !important;} }
+.steps{position:relative;}
+.steps::before{content:""; position:absolute; top:1px; left:9%; right:9%; height:2px; background:var(--grad); opacity:.18; border-radius:2px;}
+.bento .reveal:nth-child(2), .stats .reveal:nth-child(2), .snap-grid .reveal:nth-child(3n+2){transition-delay:.08s;}
+.bento .reveal:nth-child(3), .stats .reveal:nth-child(3), .snap-grid .reveal:nth-child(3n){transition-delay:.16s;}
+.stats .reveal:nth-child(4){transition-delay:.24s;}
+.foot-brand{display:flex; align-items:center; gap:11px;}
+.foot-links{display:flex; gap:18px; flex-wrap:wrap;}
+.foot-links a{color:var(--muted); font-weight:600; font-size:13px;}
+.foot-links a:hover{color:var(--indigo);}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ic-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 12h2M12 12h8M4 17h7M17 17h3"/><circle cx="15.5" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13.5" cy="17" r="2"/></symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></symbol>
+  <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></symbol>
+  <symbol id="ic-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="ic-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M15 12.5h6"/><circle cx="16" cy="12.5" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M17 6l2 2M15 8l2 2"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+  <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="ic-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.8 9.5c-.8-.9-4.6-1.2-4.6.8 0 1.7 4.6 1 4.6 2.9 0 1.7-3.8 1.9-4.8.8"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5v1.5a3 3 0 0 0 3 3M16 5h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v3.5M9 20h6M10 20l.5-3.5h3l.5 3.5"/></symbol>
+  <symbol id="ic-repeat" viewBox="0 0 24 24"><path d="M4 10a5 5 0 0 1 5-5h9"/><path d="M15 2l3 3-3 3"/><path d="M20 14a5 5 0 0 1-5 5H6"/><path d="M9 22l-3-3 3-3"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+  <symbol id="ic-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10.5 21v-3h3v3"/></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></symbol>
+  <symbol id="ic-funnel" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></symbol>
+  <symbol id="ic-file" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2l9 4v6c0 6-9 10-9 10s-9-4-9-10V6z"/></symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.7 5.7 21.1l1.5-7L2 9.3l7-.8z"/></symbol>
+</svg>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#" aria-label="Talvex Automations home">
+      <svg class="logo-tile" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#123a66"/><stop offset="1" stop-color="#0a2545"/>
+          </linearGradient>
+          <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#14b8a6"/>
+          </linearGradient>
+          <mask id="tcut">
+            <path d="M256 36 L480 424 L362 424 L256 292 L150 424 L32 424 Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+            <path d="M178 172 L334 172 L361 218 L282 218 L282 312 L230 312 L230 218 L151 218 Z" fill="#000" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+          </mask>
+        </defs>
+        <rect width="512" height="512" fill="url(#navy)" mask="url(#tcut)"/>
+        <path d="M256 330 L308 424 H204 Z" fill="url(#teal)" stroke="url(#teal)" stroke-width="8" stroke-linejoin="round"/>
+      </svg>
+      <div class="b-name">Talvex Automations</div>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#guarantee">Why Us</a>
+      <a href="#process">How it works</a>
+      <span class="nav-mail"><span class="js-mail"></span></span>
+      <a class="btn sm" data-mto="?subject=Free%2015-minute%20leak%20check">Contact us</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hero-in">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pip"></span>Accepting new projects · replies within one business day</div>
+        <h1>Your business should run itself.<br><span class="hl">The software should stay simple.</span></h1>
+        <p class="sub"><strong>Talvex Automations</strong> builds automations, dashboards and open-source systems for local businesses — so admin stops eating your evenings, your numbers live on one screen, and your software costs stay at a minimum.</p>
+        <div class="cta-row">
+          <a class="btn" data-mto="?subject=Free%2015-minute%20leak%20check">Get a free 15-minute leak check</a>
+          <a class="btn ghost" href="#work">Explore live demos</a>
+          <span class="mail-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+            <span class="js-mail"></span>
+          </span>
+        </div>
+        <div class="trust">
+          <span><span class="dot"></span>Minimal software cost — open-source first</span>
+          <span><span class="dot"></span>You own everything</span>
+          <span><span class="dot"></span>Fixed scope &amp; delivery date</span>
+          <span><span class="dot"></span>One accountable person</span>
+        </div>
+      </div>
+      <div class="hero-vis" aria-hidden="true">
+        <div class="mock mock1">
+          <div class="mh"><i></i><i></i><i></i></div>
+          <div class="mtitle">Reservation console</div>
+          <div class="mrow" style="width:72%"></div>
+          <div class="mrow" style="width:48%"></div>
+          <div class="mchart">
+            <svg viewBox="0 0 200 62" style="width:100%; height:100%;">
+              <defs><linearGradient id="hv1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".3"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 50 L28 42 L56 45 L84 30 L112 34 L140 20 L168 24 L200 9 L200 62 L0 62 Z" fill="url(#hv1)"/>
+              <polyline points="0,50 28,42 56,45 84,30 112,34 140,20 168,24 200,9" fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="mock mock2">
+          <div class="mtitle">Automation flow</div>
+          <div class="flow-chip"><span class="st"></span>Form filled — 9:47 pm</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-chip"><span class="st"></span>Instant reply sent</div>
+          <div class="flow-arrow"></div>
+          <div class="flow-chip"><span class="st" style="background:var(--indigo);"></span>Lead board + follow-up</div>
+        </div>
+        <div class="mock mock3">
+          <div class="mtitle">On-time rate</div>
+          <div class="kpi-big">94.2%</div>
+          <div style="margin-top:8px; height:8px; border-radius:5px; background:#eef2f7; overflow:hidden;"><div style="width:94%; height:100%; background:var(--grad); border-radius:5px;"></div></div>
+          <div style="margin-top:8px; font-size:10px; color:var(--green); font-weight:800;">▲ 1.1 pts this quarter</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="stats-band">
+  <div class="wrap stats">
+    <div class="stat-card reveal"><div class="n">11</div><div class="t">Systems built &amp; showcased</div></div>
+    <div class="stat-card reveal"><div class="n">15</div><div class="t">Modules in flagship console</div></div>
+    <div class="stat-card reveal"><div class="n">4</div><div class="t">Integrated service lines</div></div>
+    <div class="stat-card reveal"><div class="n">0</div><div class="t">Lock-in — you own it all</div></div>
+  </div>
+</section>
+<div class="tech-strip" aria-hidden="true">
+  <div class="tech-track">
+    <span><b>PYTHON</b> · GOOGLE APPS SCRIPT · GOOGLE SHEETS · GMAIL API · PANDAS · OPENPYXL · CHART.JS · GITHUB ACTIONS · POWERPOINT AUTOMATION · EXCEL PIVOT TABLES · OPEN-SOURCE STACK ·</span>
+    <span><b>PYTHON</b> · GOOGLE APPS SCRIPT · GOOGLE SHEETS · GMAIL API · PANDAS · OPENPYXL · CHART.JS · GITHUB ACTIONS · POWERPOINT AUTOMATION · EXCEL PIVOT TABLES · OPEN-SOURCE STACK ·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-label reveal">What we do</div>
+    <h2 class="reveal">Four services. One accountable partner.</h2>
+    <p class="sec-intro reveal">Most businesses rent tools that don't talk to each other. We replace the mess with open-source software wired into one system that works — and hand you the keys.</p>
+    <div class="bento">
+      <div class="card flag reveal">
+        <div class="flag-tag">Flagship</div>
+        <div class="ic-lg" style="background:#eef2ff;"><svg class="ic"><use href="#ic-sliders"/></svg></div>
+        <h3>Automation &amp; Integrations</h3>
+        <p>Kill the manual work. Every lead answered, every reminder sent, every number synced — automatically.</p>
+        <ul>
+          <li>Missed-lead rescue: instant replies after hours</li>
+          <li>Booking, reminders &amp; no-show follow-ups</li>
+          <li>Report automation, review engines, data sync</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic-lg" style="background:#e0f2fe;"><svg class="ic"><use href="#ic-chart"/></svg></div>
+        <h3>Deep Data &amp; Dashboards</h3>
+        <p>Find the money hiding in your data — then keep finding it on autopilot.</p>
+        <ul>
+          <li>"The week in one screen" KPI dashboards</li>
+          <li>One-off deep-dive analysis reports</li>
+          <li>Monday-morning auto reports</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic-lg" style="background:#f3e8ff;"><svg class="ic"><use href="#ic-grid"/></svg></div>
+        <h3>Open-Source Software Setup</h3>
+        <p>Own your CRM, booking, helpdesk or accounts software outright. We deploy, customize and integrate it.</p>
+        <ul>
+          <li>CRM &amp; pipeline · booking · helpdesk</li>
+          <li>Accounting &amp; invoicing · analytics</li>
+          <li>Data migration + team training included</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic-lg" style="background:#d1fae5;"><svg class="ic"><use href="#ic-globe"/></svg></div>
+        <h3>Websites That Work</h3>
+        <p>Fast, modern websites on free hosting — with every form wired straight into your automations.</p>
+        <ul>
+          <li>Business sites &amp; landing pages</li>
+          <li>Booking / ordering pages, local SEO</li>
+          <li>Website rescues: speed, mobile, forms that arrive</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote-band reveal">
+      <div class="qb-ic"><svg class="ic-b"><use href="#ic-file"/></svg></div>
+      <div>
+        <h3>Custom-quoted pricing · fixed scope</h3>
+        <p>Every engagement is quoted for its exact scope — one clear price, written deliverables, a delivery date. No subscriptions, no hourly meters, no surprises.</p>
+      </div>
+      <a class="btn" data-mto="?subject=Project%20quote%20request">Request a quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee" id="guarantee">
+  <div class="wrap">
+    <div class="sec-label reveal">Why Talvex Automations</div>
+    <h2 class="reveal">The Ownership Guarantee</h2>
+    <p class="sec-intro reveal">Agencies lock you into expensive software forever. We build systems you own outright — with software costs kept to a minimum.</p>
+    <div class="grid g3">
+      <div class="g-card reveal">
+        <div class="ic-lg"><svg class="ic"><use href="#ic-wallet"/></svg></div>
+        <h3>Minimal software cost</h3>
+        <p>Open-source and free tools wherever possible. Your quote is people-work — tool costs stay at the bare minimum, and we say exactly what they are.</p>
+      </div>
+      <div class="g-card reveal">
+        <div class="ic-lg"><svg class="ic"><use href="#ic-key"/></svg></div>
+        <h3>You own everything</h3>
+        <p>Software runs on your accounts and servers. If we part ways tomorrow, your systems keep running.</p>
+      </div>
+      <div class="g-card reveal">
+        <div class="ic-lg"><svg class="ic"><use href="#ic-book"/></svg></div>
+        <h3>Documented &amp; trained</h3>
+        <p>Every project ships with a video walkthrough, written guide and a live training session. No lock-in, no hostage-taking.</p>
+      </div>
+    </div>
+    <div class="tco reveal">
+      <div class="item"><div class="big">Rented tools add up fast</div><div class="lbl">Most businesses pay monthly for a stack of disconnected subscriptions</div></div>
+      <div class="item"><div class="big">We build on open-source</div><div class="lbl">The same capability, owned outright, with minimal running cost</div></div>
+      <div class="item"><div class="big">The quote is the real cost</div><div class="lbl">One clear, custom price for the work — no surprise software bills</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-label reveal">How it works</div>
+    <h2 class="reveal">From first call to running system</h2>
+    <p class="sec-intro reveal">No jargon, no surprise bills, no "discovery phase" invoices.</p>
+    <div class="steps">
+      <div class="step reveal"><h3>Free leak check</h3><p>15 minutes: we find where your leads, hours and money are slipping. You keep the notes either way.</p></div>
+      <div class="step reveal"><h3>Custom fixed quote</h3><p>Essential / Standard / Premium — written scope, delivery date, one clear price. Deposit to start.</p></div>
+      <div class="step reveal"><h3>Build &amp; weekly updates</h3><p>We build on your accounts. Every Friday: what's done, what's next, what's blocked — in plain words.</p></div>
+      <div class="step reveal"><h3>Handover &amp; warranty</h3><p>Walkthrough + docs + training, a 30-day fix warranty, and an optional care plan after that.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sec-label reveal">Selected work</div>
+    <h2 class="reveal">Open a project — the console comes up live</h2>
+    <p class="sec-intro reveal">These are faithful reproductions of systems we've actually built — same design, same modules, same workflows, running on <strong>synthetic sample data</strong>. Click any snapshot to open its console. Deeper modules sit behind a demo wall by design.</p>
+
+    <div class="snap-grid">
+      <button class="snap reveal" onclick="openProject('case1')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row a"></div><div class="row b"></div><div class="chart" style="background:linear-gradient(180deg,#e0e7ff,#818cf8);"></div></div></div>
+        <div class="snap-body"><span class="tag">Dashboard · Showpiece</span><h4>Reservation &amp; Revenue Intelligence Console</h4><p>15-module management console: bookings, revenue, KAM performance, leakage, forecasting.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case2')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#e0e7ff,#ddd6fe);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row a"></div><div class="row c"></div><div class="chart" style="background:linear-gradient(180deg,#ede9fe,#8b5cf6);"></div></div></div>
+        <div class="snap-body"><span class="tag">Web App</span><h4>Sales Connect Platform</h4><p>Sales operations platform: opportunities, RFPs, quotes, CRM sync — 100k+ rows.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case3')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#1e3a5f,#2b3e7e);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row a"></div><div class="row b"></div><div class="chart" style="background:linear-gradient(180deg,#ffedd5,#fb923c);"></div></div></div>
+        <div class="snap-body"><span class="tag">Web App</span><h4>RFx Bid Management Console</h4><p>Tender lifecycle workspace: companies, RFx events, workflow, mailer, audit.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case4')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row c"></div><div class="row a"></div><div class="chart" style="background:linear-gradient(180deg,#dbeafe,#3b82f6);"></div></div></div>
+        <div class="snap-body"><span class="tag">Automation</span><h4>Outreach Mailer Platform</h4><p>Campaign engine: batch sending, follow-ups, reply tracking, scheduling.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case5')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row b"></div><div class="row a"></div><div class="chart" style="background:linear-gradient(180deg,#e0f2fe,#0ea5e9);"></div></div></div>
+        <div class="snap-body"><span class="tag">Dashboard</span><h4>Employee Transport Analytics</h4><p>Multi-year KPI engine over bookings, arrivals, departures — shift analytics.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case6')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row a"></div><div class="row c"></div><div class="chart" style="background:linear-gradient(180deg,#d1fae5,#10b981);"></div></div></div>
+        <div class="snap-body"><span class="tag">Automation</span><h4>Fleet Reports Automation</h4><p>Daily ride-hailing earnings &amp; performance reports, unattended via CI.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case7')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#fef3c7,#fde68a);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row b"></div><div class="row a"></div><div class="chart" style="background:linear-gradient(180deg,#fef3c7,#f59e0b);"></div></div></div>
+        <div class="snap-body"><span class="tag">Automation</span><h4>Performance Review Deck Builder</h4><p>Raw exports in → finished 10-slide client deck + dataset workbook.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case8')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row a"></div><div class="row b"></div><div class="chart" style="background:linear-gradient(180deg,#e2e8f0,#64748b);"></div></div></div>
+        <div class="snap-body"><span class="tag">Analysis</span><h4>Airport Flight &amp; Shift Analysis</h4><p>Terminals, time slots, delay bands, booking-volume-by-shift intelligence.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case9')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row c"></div><div class="row a"></div><div class="chart" style="background:linear-gradient(180deg,#fce7f3,#ec4899);"></div></div></div>
+        <div class="snap-body"><span class="tag">Analysis</span><h4>Driver Feedback Analytics</h4><p>Feedback classification, noise filtering, hub-wise reporting with charts.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case10')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#0a1628,#003580);"><div class="win" style="background:#0b2545;"><div class="wb"><i style="background:#334155;"></i><i style="background:#334155;"></i><i style="background:#334155;"></i></div><div class="row a" style="background:#1e3a5f;"></div><div class="row b" style="background:#1e3a5f;"></div><div class="chart" style="background:linear-gradient(180deg,#0047ab,#38bdf8);"></div></div></div>
+        <div class="snap-body"><span class="tag">Analysis</span><h4>Marketing Performance Report</h4><p>One-sheet, auto-calculating C-level report for fleet mobility services.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case11')">
+        <div class="snap-thumb" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row a"></div><div class="row c"></div><div class="chart" style="background:linear-gradient(180deg,#c7d2fe,#4f46e5);"></div></div></div>
+        <div class="snap-body"><span class="tag">Model</span><h4>Limousine Fleet Simulator</h4><p>Interactive business simulator: fleet, utilization, pricing → P&amp;L scenarios.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+      <button class="snap reveal" onclick="openProject('case1')">
+        <div class="snap-thumb" style="background:var(--grad);"><div class="win"><div class="wb"><i></i><i></i><i></i></div><div class="row a" style="background:#c7d2fe;"></div><div class="row b" style="background:#c7d2fe;"></div><div class="chart" style="background:rgba(255,255,255,.35);"></div></div></div>
+        <div class="snap-body"><span class="tag">Start here</span><h4>The CRD Console is the showpiece</h4><p>Open the management console — several modules free to explore, the rest behind the demo wall.</p><div class="open">Open the console <span class="arr">→</span></div></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="projModal" role="dialog" aria-modal="true">
+  <div class="modal-bg" onclick="closeProject()"></div>
+  <div class="modal-panel">
+    <button class="modal-close" onclick="closeProject()" aria-label="Close">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- VAULT (case details live here; move into modal on open) -->
+<div id="vault">
+
+  <!-- CASE 1 — CRD REPLICA (real design: light slate + indigo, Google-Charts visuals) -->
+  <div class="case" id="case1">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Dashboard · Web App · Showpiece</span>
+        <h3>Reservation &amp; Revenue Intelligence Console</h3>
+        <div class="client">Client: Skyline Mobility · Corporate ground-transport reservations &amp; account management</div>
+      </div>
+      <div class="stack"><span class="s">Google Apps Script</span><span class="s">Sheets backend</span><span class="s">Server-side cache</span><span class="s">RBAC</span><span class="s">Audit trail</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>Reservation, revenue and account performance lived across dozens of invoice sheets. Management had no single view; account reviews were manual; revenue leakage was invisible until month-end.</p>
+        <h4>What was built</h4>
+        <ul>
+          <li><b>15 modules:</b> Overview · Booking Analytics · Revenue Analytics · Target vs Actual · Top Clients · Client Retention · Entity Deep-Dive · Hub Performance · KAM Performance · Leakage Analytics · New Sales · Forecasting · Quarterly Report · Audit Log · User Management</li>
+          <li>Role-based login with sessions, a shared multi-filter engine, and a server-side cache keeping a many-sheet backend fast</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Why part of it is behind a demo wall</h4>
+        <p>The console below is reproduced from the real deployment — same navigation, modules and analytic depth — on sample data. <b>Several modules are open</b> to explore; the deepest ones stay behind the wall: that design and workflow intelligence is what we show live.</p>
+        <h4>Impact</h4>
+        <p>Monthly management reporting collapsed from days of spreadsheet work to a live console; leakage and retention reviews moved from reactive to weekly.</p>
+      </div>
+    </div>
+
+    <div class="widget" id="crd" style="margin-top:6px;">
+      <div class="widget-head">
+        <div class="w-title">Live demo · Reservation &amp; Revenue Console</div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span style="font-size:9.5px; color:#64748b; font-weight:700;">EXPLORED <b id="crdPct" style="color:#0f172a;">0%</b></span>
+          <div class="crd-progress"><div class="crd-prog-fill" id="crdProg"></div></div>
+          <span class="sample">Sample data</span>
+        </div>
+      </div>
+      <div class="crd-app">
+        <div class="crd-top">
+          <div class="crd-logo">CRD<sub>console</sub></div>
+          <div class="crd-filters">
+            <select onchange="crdToast('Filters are live in the full console')"><option>Quarter: Jul – Sep 2026</option><option>Quarter: Apr – Jun 2026</option><option>Year to date</option></select>
+            <select onchange="crdToast('Filters are live in the full console')"><option>All hubs</option><option>Harbor City</option><option>Northgate</option><option>Lakeview</option></select>
+            <select onchange="crdToast('Filters are live in the full console')"><option>All entities</option><option>Corporate</option><option>SMB</option></select>
+          </div>
+          <div class="crd-user">AN</div>
+        </div>
+        <div class="crd-body">
+          <div class="crd-side" id="crdSide">
+            <div class="crd-sec">Main</div>
+            <button class="crd-item active" data-m="overview" onclick="crdNav(this,'Overview')"><svg class="ic"><use href="#ic-chart"/></svg> Overview</button>
+            <button class="crd-item" data-m="booking" onclick="crdNav(this,'Booking Analytics')"><svg class="ic"><use href="#ic-cal"/></svg> Booking Analytics</button>
+            <button class="crd-item" data-m="revenue" onclick="crdNav(this,'Revenue Analytics')"><svg class="ic"><use href="#ic-coin"/></svg> Revenue Analytics</button>
+            <button class="crd-item" data-m="target" onclick="crdNav(this,'Target vs Actual')"><svg class="ic"><use href="#ic-target"/></svg> Target vs Actual</button>
+            <div class="crd-sec">Clients</div>
+            <button class="crd-item" data-m="clients" onclick="crdNav(this,'Top Clients')"><svg class="ic"><use href="#ic-trophy"/></svg> Top Clients</button>
+            <button class="crd-item" data-m="retention" onclick="crdNav(this,'Client Retention')"><svg class="ic"><use href="#ic-repeat"/></svg> Client Retention <span class="lk"><svg class="ic"><use href="#ic-lock"/></svg></span></button>
+            <button class="crd-item" data-m="entity" onclick="crdNav(this,'Entity Deep-Dive')"><svg class="ic"><use href="#ic-search"/></svg> Entity Deep-Dive <span class="lk"><svg class="ic"><use href="#ic-lock"/></svg></span></button>
+            <div class="crd-sec">Performance</div>
+            <button class="crd-item" data-m="hubs" onclick="crdNav(this,'Hub Performance')"><svg class="ic"><use href="#ic-building"/></svg> Hub Performance</button>
+            <button class="crd-item" data-m="kam" onclick="crdNav(this,'KAM Performance')"><svg class="ic"><use href="#ic-user"/></svg> KAM Performance <span class="lk"><svg class="ic"><use href="#ic-lock"/></svg></span></button>
+            <button class="crd-item" data-m="leakage" onclick="crdNav(this,'Leakage Analytics')"><svg class="ic"><use href="#ic-funnel"/></svg> Leakage Analytics <span class="lk"><svg class="ic"><use href="#ic-lock"/></svg></span></button>
+            <div class="crd-sec">Planning</div>
+            <button class="crd-item" data-m="newsales" onclick="crdNav(this,'New Sales')"><svg class="ic"><use href="#ic-trend"/></svg> New Sales <span class="lk"><svg class="ic"><use href="#ic-lock"/></svg></span></button>
+            <button class="crd-item" data-m="forecast" onclick="crdNav(this,'Forecasting')"><svg class="ic"><use href="#ic-spark"/></svg> Forecasting <span class="lk"><svg class="ic"><use href="#ic-lock"/></svg></span></button>
+            <button class="crd-item" data-m="quarterly" onclick="crdNav(this,'Quarterly Report')"><svg class="ic"><use href="#ic-file"/></svg> Quarterly Report <span class="lk"><svg class="ic"><use href="#ic-lock"/></svg></span></button>
+            <div class="crd-sec">Admin</div>
+            <button class="crd-item" data-m="audit" onclick="crdNav(this,'Audit Log')"><svg class="ic"><use href="#ic-shield"/></svg> Audit Log <span class="lk"><svg class="ic"><use href="#ic-lock"/></svg></span></button>
+            <button class="crd-item" data-m="users" onclick="crdNav(this,'User Management')"><svg class="ic"><use href="#ic-sliders"/></svg> User Management <span class="lk"><svg class="ic"><use href="#ic-lock"/></svg></span></button>
+          </div>
+          <div class="crd-view" id="crdView"></div>
+        </div>
+      </div>
+      <div class="note">Fictional data throughout. This console reproduces the structure and design of a real delivery — open modules are fully explorable; the rest are presented live in a demo session.</div>
+    </div>
+    <div class="gate-strip"><svg class="ic"><use href="#ic-lock"/></svg> <span><b>Behind the demo wall:</b> Client Retention · Entity Deep-Dive · KAM Performance · Leakage Analytics · New Sales · Forecasting · Quarterly Report · Audit Log · User Management —</span><a data-mto="?subject=Live%20console%20demo%20request">schedule a live demo</a></div>
+  </div>
+
+  <!-- CASE 2 — Sales Connect (real design: blue-violet #4c6ef5 + navy #1e3a5f) -->
+  <div class="case" id="case2">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Web App · Sales Operations</span>
+        <h3>Sales Connect — Sales Operations Platform</h3>
+        <div class="client">Client: Skyline Mobility · Enterprise &amp; SMB sales teams</div>
+      </div>
+      <div class="stack"><span class="s">Google Apps Script</span><span class="s">Sheets-as-DB (100k+ rows)</span><span class="s">Freshsales sync</span><span class="s">Gmail</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>Sales lived in spreadsheets and a paid CRM nobody updated. Opportunities, RFPs, quotes and activities had no single home — and leadership had no pipeline visibility.</p>
+        <h4>What was built</h4>
+        <ul>
+          <li>Google-Sheet-as-database engine with cached compact indexes — lists, search and filters stay fast <b>beyond 100,000 rows</b></li>
+          <li>Modules: Opportunities · Activities · Records · RFPs · RFP Mailer · Quotes · Jobs scheduler · Analytics · Settings</li>
+          <li>Two-way <b>Freshsales CRM sync</b>, role-based access, sample-data mode for training</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impact</h4>
+        <p>One pipeline of truth for the whole sales cycle; RFP response tracking and quote history became searchable; minimal software cost.</p>
+        <h4>The demo</h4>
+        <p>Below is the pipeline board in the platform's own design language — filter segments like the live board.</p>
+      </div>
+    </div>
+    <div class="widget" id="w2">
+      <div class="widget-head"><div class="w-title">Live demo · Deal Pipeline</div><span class="sample">Sample data</span></div>
+      <div class="app">
+        <div class="app-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="t">Sales Connect — pipeline</span></div>
+        <div class="app-body" style="background:#f7f8fc;">
+          <div style="display:flex; gap:7px; margin-bottom:11px; flex-wrap:wrap;">
+            <button class="tab active" onclick="w2View('pipeline',this)">Pipeline</button>
+            <button class="tab" onclick="w2View('activities',this)">Activities</button>
+            <button class="tab" onclick="w2View('crm',this)">CRM Sync</button>
+            <button class="tab" onclick="w2View('analytics',this)">Analytics</button>
+          </div>
+          <div id="w2view"></div>
+        </div>
+      </div>
+      <div class="gate-strip"><svg class="ic"><use href="#ic-lock"/></svg> <span><b>Also inside the platform:</b> RFP mailer · Quote history · Activity timeline · CRM sync console · Jobs scheduler —</span><a data-mto="?subject=Sales%20Connect%20demo">schedule a demo</a></div>
+    </div>
+  </div>
+
+  <!-- CASE 3 — RFx Console (real design: navy #202f62 + orange #ea580c) -->
+  <div class="case" id="case3">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Web App · Bid Operations</span>
+        <h3>RFx Connect — Bid Management Console</h3>
+        <div class="client">Client: Skyline Mobility · Bid &amp; tender desk across multiple service entities</div>
+      </div>
+      <div class="stack"><span class="s">Google Apps Script</span><span class="s">Role-based auth</span><span class="s">Audit log</span><span class="s">File manager</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>Tenders (RFIs, RFPs, RFQs) were tracked in shared folders and email threads. Status was tribal knowledge; deadlines slipped; there was no history of who changed what.</p>
+        <h4>What was built</h4>
+        <ul>
+          <li>Company &amp; RFx workspace model: enquiry type, location, scope, event type, sales owner, timeline, service entity, contract tenure, submission mode</li>
+          <li>Automatic RFx codes/IDs per enquiry type, structured status workflow, built-in mailer &amp; file manager</li>
+          <li>Encrypted credentials, master-data management, complete audit trail</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impact</h4>
+        <p>Every bid became a tracked workspace with clear ownership and deadlines — the tender calendar finally matched reality.</p>
+        <h4>The demo</h4>
+        <p>The events table below is in the console's real navy-and-orange design. Status filters behave live.</p>
+      </div>
+    </div>
+    <div class="widget" id="w3">
+      <div class="widget-head"><div class="w-title">Live demo · Bid Pipeline</div><span class="sample">Sample data</span></div>
+      <div class="app">
+        <div class="app-bar" style="background:#202f62; border-bottom-color:#2b3e7e;">
+          <span class="d d1"></span><span class="d d2"></span><span class="d d3"></span>
+          <span class="t" style="color:#c9d0e8;">RFx Connect — Events</span>
+          <span style="margin-left:auto; background:#ea580c; color:#fff; font-size:9px; font-weight:800; padding:3px 10px; border-radius:6px;">+ NEW RFx</span>
+        </div>
+        <div class="app-body" style="background:#f7f8fc;">
+          <div style="display:flex; gap:7px; margin-bottom:11px; flex-wrap:wrap;">
+            <button class="chip active" style="background:#202f62; color:#fff; border-color:#202f62;" onclick="w3Filter('all',this)">All</button>
+            <button class="chip" onclick="w3Filter('open',this)">Open</button>
+            <button class="chip" onclick="w3Filter('submitted',this)">Submitted</button>
+            <button class="chip" onclick="w3Filter('won',this)">Won</button>
+            <button class="chip" onclick="w3Filter('lost',this)">Lost</button>
+          </div>
+          <table class="l-tbl" id="w3tbl">
+            <tr><th>RFx ID</th><th>Company</th><th>Type</th><th>Owner</th><th>Due</th><th>Status</th></tr>
+          </table>
+        </div>
+      </div>
+      <div class="gate-strip"><svg class="ic"><use href="#ic-lock"/></svg> <span><b>Also inside:</b> RFx workspace detail · document room · submission workflow · mailer · audit log —</span><a data-mto="?subject=RFx%20Connect%20demo">schedule a demo</a></div>
+    </div>
+  </div>
+
+  <!-- CASE 4 — Outreach Mailer (real feel: Google-style light + blue) -->
+  <div class="case" id="case4">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Automation · Outreach</span>
+        <h3>Outreach Mailer — Campaign Automation Platform</h3>
+        <div class="client">Client: Skyline Mobility · Business development team</div>
+      </div>
+      <div class="stack"><span class="s">Google Apps Script</span><span class="s">Gmail API</span><span class="s">Scheduled triggers</span><span class="s">Tracking</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>Outreach was manual copy-paste into Gmail. Follow-ups were forgotten, replies were missed, and nobody could say which campaign actually worked.</p>
+        <h4>What was built</h4>
+        <ul>
+          <li>Campaign engine with contact lists, templates, signatures and personalized batch sends via the <b>Gmail API</b> — time-budgeted so large sends never hit limits</li>
+          <li>Automatic follow-up sequences, reply detection with thread handling, and open/tracking signals</li>
+          <li>Multi-user with presence, permissions, background scheduling and admin controls</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impact</h4>
+        <p>Hundreds of tailored emails went out daily with automatic follow-ups; reply tracking meant conversations never fell through the cracks.</p>
+        <h4>The demo</h4>
+        <p>Press <b>Send next batch</b> to watch the scheduler log a real send cycle — funnel numbers update like the live campaign view.</p>
+      </div>
+    </div>
+    <div class="widget" id="w4">
+      <div class="widget-head"><div class="w-title">Live demo · Campaign Engine</div><span class="sample">Sample data</span></div>
+      <div class="app">
+        <div class="app-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="t">Outreach Mailer — campaign: Q1 Corporate Mobility</span></div>
+        <div class="app-body" style="background:#fafbfe;">
+          <div class="funnel-step"><div class="ft"><span>Queued</span><b>1,200</b></div><div class="funnel-bar" style="width:100%; background:linear-gradient(90deg,#2563eb,#60a5fa);"></div></div>
+          <div class="funnel-step"><div class="ft"><span>Sent</span><b>1,150</b></div><div class="funnel-bar" style="width:95%; background:linear-gradient(90deg,#2563eb,#60a5fa);"></div></div>
+          <div class="funnel-step"><div class="ft"><span>Opened</span><b>612</b></div><div class="funnel-bar" style="width:53%; background:linear-gradient(90deg,#0d9488,#34d399);"></div></div>
+          <div class="funnel-step"><div class="ft"><span>Replied</span><b>94</b></div><div class="funnel-bar" style="width:8%; background:linear-gradient(90deg,#ea580c,#fb923c);"></div></div>
+          <div class="funnel-step"><div class="ft"><span>Meetings booked</span><b>27</b></div><div class="funnel-bar" style="width:2.3%; background:linear-gradient(90deg,#6d28d9,#a78bfa);"></div></div>
+          <button class="btn sm" style="margin-top:8px;" onclick="w4Send(this)">Send next batch</button>
+          <div class="log" id="w4log" style="margin-top:10px;">&gt; campaign "Q1 Corporate Mobility" ready · 0 of 1,200 processed</div>
+        </div>
+      </div>
+      <div class="gate-strip"><svg class="ic"><use href="#ic-lock"/></svg> <span><b>Also inside:</b> sequence builder · template library · reply inbox · sender rotation · open tracking —</span><a data-mto="?subject=Outreach%20Mailer%20demo">schedule a demo</a></div>
+    </div>
+  </div>
+
+  <!-- CASE 5 — ETS (real design: blue #2563eb/#0ea5e9 + navy #0b2545, Chart.js look) -->
+  <div class="case" id="case5">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Dashboard · Transport Ops</span>
+        <h3>ETS — Employee Transport Analytics Dashboard</h3>
+        <div class="client">Client: Skyline Mobility · Employee transport services across multiple cities</div>
+      </div>
+      <div class="stack"><span class="s">Google Apps Script</span><span class="s">Multi-year data engine</span><span class="s">Cache engine</span><span class="s">Email digests</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>Transport operations generated huge raw exports (booking allocations, arrivals, on-time departures) across multiple years and spreadsheets. Nobody could answer "how did the night shift perform last quarter?" without a day of analysis.</p>
+        <h4>What was built</h4>
+        <ul>
+          <li>A high-performance aggregation engine over three raw datasets (56/21/20 columns) spanning multiple years and spreadsheets</li>
+          <li>Normalization for shifts (automatic <b>night-shift detection</b>), directions, vehicle capacity, targets-vs-actual</li>
+          <li>RBAC auth, master-sheet bootstrapper, config-driven targets &amp; data sources, scheduled email digests</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impact</h4>
+        <p>Operational KPIs became a self-serve dashboard — shift-level performance and on-time metrics answered in seconds, not days.</p>
+        <h4>The demo</h4>
+        <p>Below is the shift view in the dashboard's real blue design, with its Chart.js-style doughnut and shift bars.</p>
+      </div>
+    </div>
+    <div class="widget" id="w5">
+      <div class="widget-head"><div class="w-title">Live demo · Shift Analytics</div><span class="sample">Sample data</span></div>
+      <div class="app">
+        <div class="app-bar" style="background:#0b2545; border-bottom-color:#16337a;">
+          <span class="d d1"></span><span class="d d2"></span><span class="d d3"></span>
+          <span class="t" style="color:#bae6fd;">ETS Dashboard — Operations Overview</span>
+        </div>
+        <div class="app-body" style="background:#f0f7ff;">
+          <div style="display:flex; gap:7px; margin-bottom:11px; flex-wrap:wrap;">
+            <button class="tab active" onclick="w5View('shifts',this)">Shifts</button>
+            <button class="tab" onclick="w5View('routes',this)">Routes</button>
+            <button class="tab" onclick="w5View('targets',this)">Targets vs Actual</button>
+            <button class="tab" onclick="w5View('night',this)">Night Shift</button>
+          </div>
+          <div id="w5view"></div>
+        </div>
+      </div>
+      <div class="gate-strip"><svg class="ic"><use href="#ic-lock"/></svg> <span><b>Also inside:</b> multi-year comparison · route-level drill-down · vehicle utilisation · target manager · email digest builder —</span><a data-mto="?subject=ETS%20Dashboard%20demo">schedule a demo</a></div>
+    </div>
+  </div>
+
+  <!-- CASE 6 — Fleet Reports (real: report/log style) -->
+  <div class="case" id="case6">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Automation · Scheduled Reporting</span>
+        <h3>Fleet Reports Automation — Daily Ride-Hailing Reports</h3>
+        <div class="client">Client: Skyline Mobility · Fleet operations in a Gulf-region market</div>
+      </div>
+      <div class="stack"><span class="s">Python</span><span class="s">GitHub Actions</span><span class="s">Ride-hailing APIs</span><span class="s">Google Sheets</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>Fleet earnings and driver performance sat inside two global ride-hailing platforms. Someone downloaded reports by hand, every single day, across driver accounts — slow, error-prone, and impossible to audit.</p>
+        <h4>What was built</h4>
+        <ul>
+          <li>A daily orchestrator: authenticated API pulls (token refresh with secret rotation), browser-session fallback with auto-rotation, graceful expiry handling</li>
+          <li><b>Automatic new-driver detection</b> pushed to a Google Sheets registry; combined earnings &amp; performance report builder producing the daily operations pack</li>
+          <li>Fully unattended on a schedule via <b>GitHub Actions</b>, with per-run logs and failure screenshots</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impact</h4>
+        <p>Every morning the daily report was simply <em>there</em> — consistent, timestamped and audit-ready. Manual downloading disappeared entirely.</p>
+        <h4>The demo</h4>
+        <p>Press <b>Run daily report</b> to replay a typical unattended run, log lines and final report rows included.</p>
+      </div>
+    </div>
+    <div class="widget" id="w6">
+      <div class="widget-head"><div class="w-title">Live demo · Daily Report Runner</div><span class="sample">Sample data</span></div>
+      <div class="app">
+        <div class="app-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="t">fleet-reports · GitHub Actions · run #1204</span></div>
+        <div class="app-body">
+          <div style="display:flex; gap:7px; margin-bottom:11px; flex-wrap:wrap;">
+            <button class="tab active" onclick="w6View('daily',this)">Daily Run</button>
+            <button class="tab" onclick="w6View('registry',this)">Driver Registry</button>
+            <button class="tab" onclick="w6View('weekly',this)">Weekly Rollup</button>
+          </div>
+          <div id="w6view"></div>
+        </div>
+      </div>
+      <div class="gate-strip"><svg class="ic"><use href="#ic-lock"/></svg> <span><b>Also inside:</b> token rotation vault · driver registry sync · failure screenshots · weekly rollups —</span><a data-mto="?subject=Fleet%20Reports%20demo">schedule a demo</a></div>
+    </div>
+  </div>
+
+  <!-- CASE 7 — Deck Builder (real: corporate PowerPoint look) -->
+  <div class="case" id="case7">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Automation · Reporting</span>
+        <h3>Monthly Performance Review — Deck Builder</h3>
+        <div class="client">Client: Meridian Bank (fictional name) · Global banking client's ground-transport program</div>
+      </div>
+      <div class="stack"><span class="s">Python</span><span class="s">openpyxl</span><span class="s">PowerPoint automation</span><span class="s">Mapping engine</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>Every month, raw exports (bookings, on-time performance, trip feedback, vehicle data) had to become a polished client performance-review deck. Analysts spent days copying numbers into slides — and every re-run meant redoing it.</p>
+        <h4>What was built</h4>
+        <ul>
+          <li>A builder that ingests raw exports, cleans and maps them (client pairs, group hubs, vehicle models) through an <b>interactive mapping-review workbook</b> that carries corrections between runs</li>
+          <li>Auto-populates a 10-slide review template and outputs a finished <b>.pptx + full dataset workbook</b> in one command</li>
+          <li>Filter prompts, cutoff-date logic and error reporting designed for monthly, repeatable use</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impact</h4>
+        <p>Days of slide preparation became minutes; the same numbers landed in the deck and the dataset — no copy-paste drift.</p>
+        <h4>The demo</h4>
+        <p>Press <b>Generate review deck</b> — the slides populate in sequence, mirroring the real template.</p>
+      </div>
+    </div>
+    <div class="widget" id="w7">
+      <div class="widget-head"><div class="w-title">Live demo · Deck Builder</div><span class="sample">Sample data</span></div>
+      <div class="app">
+        <div class="app-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="t">deck-builder · Monthly_Performance_Review.pptx</span></div>
+        <div class="app-body" style="background:#f7f8fc;">
+          <button class="btn sm" id="w7btn" onclick="w7Gen()">Generate review deck</button>
+          <div class="slides" id="w7slides" style="margin-top:12px;">
+            <div class="slide"><div class="n" style="color:#1e3a5f;">01</div><b style="color:#1e3a5f;">Monthly Performance Review</b><div style="margin-top:5px;height:4px;width:62%;background:#1e3a5f;border-radius:2px;"></div><div style="margin-top:3px;height:3px;width:42%;background:#94a3b8;border-radius:2px;"></div></div>
+            <div class="slide"><div class="n" style="color:#1e3a5f;">02</div>Agenda<div style="margin-top:5px;height:2.5px;width:82%;background:#cbd5e1;border-radius:2px;"></div><div style="margin-top:2.5px;height:2.5px;width:66%;background:#cbd5e1;border-radius:2px;"></div><div style="margin-top:2.5px;height:2.5px;width:74%;background:#cbd5e1;border-radius:2px;"></div></div>
+            <div class="slide"><div class="n" style="color:#1e3a5f;">03</div>Booking Overview<div style="display:flex;gap:3px;align-items:flex-end;height:32px;margin-top:5px;"><div style="flex:1;height:55%;background:#94a3b8;border-radius:2px;"></div><div style="flex:1;height:78%;background:#6366f1;border-radius:2px;"></div><div style="flex:1;height:64%;background:#94a3b8;border-radius:2px;"></div><div style="flex:1;height:94%;background:#6366f1;border-radius:2px;"></div><div style="flex:1;height:72%;background:#94a3b8;border-radius:2px;"></div></div></div>
+            <div class="slide"><div class="n" style="color:#1e3a5f;">04</div>On-time Performance<div style="display:flex;align-items:center;gap:5px;margin-top:5px;"><div style="width:26px;height:26px;border-radius:50%;background:conic-gradient(#10b981 0 71%, #f59e0b 71% 89%, #ef4444 89% 100%);"></div><div style="flex:1;"><div style="height:2.5px;width:90%;background:#10b981;border-radius:2px;margin-bottom:2px;"></div><div style="height:2.5px;width:60%;background:#f59e0b;border-radius:2px;margin-bottom:2px;"></div><div style="height:2.5px;width:34%;background:#ef4444;border-radius:2px;"></div></div></div></div>
+            <div class="slide"><div class="n" style="color:#1e3a5f;">05</div>Service Mix<div style="display:flex;height:12px;border-radius:4px;overflow:hidden;margin-top:7px;"><div style="width:36%;background:#6366f1;"></div><div style="width:27%;background:#0ea5e9;"></div><div style="width:22%;background:#94a3b8;"></div><div style="width:15%;background:#c7d2fe;"></div></div><div style="margin-top:4px;height:2.5px;width:70%;background:#cbd5e1;border-radius:2px;"></div></div>
+            <div class="slide"><div class="n" style="color:#1e3a5f;">06</div>Trip Feedback<div style="margin-top:6px;"><div style="height:4px;width:88%;background:#10b981;border-radius:2px;margin-bottom:3px;"></div><div style="height:4px;width:52%;background:#f59e0b;border-radius:2px;margin-bottom:3px;"></div><div style="height:4px;width:24%;background:#ef4444;border-radius:2px;"></div></div></div>
+            <div class="slide"><div class="n" style="color:#1e3a5f;">07</div>Revenue Summary<svg viewBox="0 0 60 26" style="width:100%;height:32px;margin-top:4px;"><polyline points="2,22 14,17 26,18 38,10 50,7 58,3" fill="none" stroke="#6366f1" stroke-width="2"/><circle cx="58" cy="3" r="2" fill="#6366f1"/></svg></div>
+            <div class="slide"><div class="n" style="color:#1e3a5f;">08</div>Hub Performance<div style="margin-top:6px;"><div style="height:3.5px;width:92%;background:#6366f1;border-radius:2px;margin-bottom:3px;"></div><div style="height:3.5px;width:74%;background:#818cf8;border-radius:2px;margin-bottom:3px;"></div><div style="height:3.5px;width:56%;background:#a5b4fc;border-radius:2px;margin-bottom:3px;"></div><div style="height:3.5px;width:38%;background:#c7d2fe;border-radius:2px;"></div></div></div>
+            <div class="slide"><div class="n" style="color:#1e3a5f;">09</div>Top Routes<div style="margin-top:5px;"><div style="height:2.5px;width:90%;background:#cbd5e1;border-radius:2px;margin-bottom:3px;"></div><div style="height:2.5px;width:80%;background:#cbd5e1;border-radius:2px;margin-bottom:3px;"></div><div style="height:2.5px;width:86%;background:#cbd5e1;border-radius:2px;margin-bottom:3px;"></div><div style="height:2.5px;width:68%;background:#cbd5e1;border-radius:2px;"></div></div></div>
+            <div class="slide"><div class="n" style="color:#1e3a5f;">10</div>Actions &amp; Next Steps<div style="margin-top:5px;"><div style="display:flex;gap:3px;align-items:center;margin-bottom:3px;"><div style="width:5px;height:5px;border-radius:1.5px;background:#10b981;"></div><div style="height:2.5px;flex:1;background:#cbd5e1;border-radius:2px;"></div></div><div style="display:flex;gap:3px;align-items:center;margin-bottom:3px;"><div style="width:5px;height:5px;border-radius:1.5px;background:#10b981;"></div><div style="height:2.5px;flex:1;background:#cbd5e1;border-radius:2px;"></div></div><div style="display:flex;gap:3px;align-items:center;"><div style="width:5px;height:5px;border-radius:1.5px;background:#f59e0b;"></div><div style="height:2.5px;flex:1;background:#cbd5e1;border-radius:2px;"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="note">Slide titles mirror the real template structure. Figures are synthetic; mapping-review internals are shown live in a demo.</div>
+    </div>
+  </div>
+
+  <!-- CASE 8 — Airport Analysis (real: Excel report look) -->
+  <div class="case" id="case8">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Analysis · Aviation</span>
+        <h3>Airport Flight Movement &amp; Shift Analysis</h3>
+        <div class="client">Client: a ground-handling partner at Harborview International Airport (fictional name)</div>
+      </div>
+      <div class="stack"><span class="s">Python</span><span class="s">pandas</span><span class="s">openpyxl</span><span class="s">Excel pivots</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>An airport arrivals-board extract and thousands of booking rows held the answers to staffing and shift planning — but analysis was manual, and reports were rebuilt from scratch each period.</p>
+        <h4>What was built</h4>
+        <ul>
+          <li>Flight-movement report generator: <b>domestic vs international, terminal-wise performance, adjustable time-slot slicing (30/60/any minutes), delay bands, widebody mix, gate/stand utilisation</b></li>
+          <li>Booking-volume-by-shift engine: six named 4-hour windows, automatic peak-window detection, terminal-wise <b>native Excel PivotTables</b> with live formulas</li>
+          <li>Cover sheet with KPIs, definitions and key takeaways</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impact</h4>
+        <p>Shift and staffing debates moved from opinions to one workbook: when do peaks hit, which terminal absorbs them, where delays cluster.</p>
+        <h4>The demo</h4>
+        <p>The slot toggle below mirrors the workbook's live slice control — switch between 60 and 30-minute slots.</p>
+      </div>
+    </div>
+    <div class="widget" id="w8">
+      <div class="widget-head"><div class="w-title">Live demo · Flight Analysis</div><span class="sample">Sample data</span></div>
+      <div class="app">
+        <div class="app-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="t">Airport_Flight_Data_report.xlsx — Movements</span></div>
+        <div class="app-body">
+          <div style="display:flex; gap:7px; margin-bottom:11px;">
+            <button class="tab active" id="w8b30" onclick="w8Slice('60',this)">60-min slots</button>
+            <button class="tab" id="w8b60" onclick="w8Slice('30',this)">30-min slots</button>
+          </div>
+          <div id="w8bars"></div>
+          <div class="panel" style="margin-top:11px;">
+            <div class="ph">Terminal split &amp; delay bands</div>
+            <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap;">
+              <svg width="120" height="120" viewBox="0 0 42 42">
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#eef2f7" stroke-width="5.5"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#6366f1" stroke-width="5.5" stroke-dasharray="58 42" stroke-dashoffset="25" stroke-linecap="round"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#0ea5e9" stroke-width="5.5" stroke-dasharray="24 76" stroke-dashoffset="-33" stroke-linecap="round"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#94a3b8" stroke-width="5.5" stroke-dasharray="18 82" stroke-dashoffset="-57" stroke-linecap="round"/>
+                <text x="21" y="20.4" text-anchor="middle" font-size="4.6" font-weight="800" fill="#0f172a">1,842</text>
+                <text x="21" y="25" text-anchor="middle" font-size="2.3" fill="#64748b">FLIGHTS</text>
+              </svg>
+              <div class="legend">
+                <div class="li"><span class="sw" style="background:#6366f1;"></span> Terminal 1 — 58%</div>
+                <div class="li"><span class="sw" style="background:#0ea5e9;"></span> Terminal 2 — 24%</div>
+                <div class="li"><span class="sw" style="background:#94a3b8;"></span> General aviation — 18%</div>
+              </div>
+              <div style="flex:1; min-width:190px;">
+                <div class="p-row"><span class="lbl">On time</span><div class="p-track"><div class="p-fill g" style="width:71%"></div></div><span class="val">71%</span></div>
+                <div class="p-row"><span class="lbl">15–30 min</span><div class="p-track"><div class="p-fill s" style="width:18%"></div></div><span class="val">18%</span></div>
+                <div class="p-row"><span class="lbl">30–60 min</span><div class="p-track"><div class="p-fill o" style="width:7%"></div></div><span class="val">7%</span></div>
+                <div class="p-row"><span class="lbl">60 min+</span><div class="p-track"><div class="p-fill r" style="width:4%"></div></div><span class="val">4%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gate-strip"><svg class="ic"><use href="#ic-lock"/></svg> <span><b>Also inside:</b> widebody mix · gate/stand utilisation · shift pivot tables · peak-window detector —</span><a data-mto="?subject=Airport%20Analysis%20demo">schedule a demo</a></div>
+    </div>
+  </div>
+
+  <!-- CASE 9 — Feedback Analytics (real: styled report look) -->
+  <div class="case" id="case9">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Analysis · Voice of Customer</span>
+        <h3>Driver Feedback Analytics</h3>
+        <div class="client">Client: Skyline Mobility · Driver-app feedback across metro hubs</div>
+      </div>
+      <div class="stack"><span class="s">Python</span><span class="s">pandas</span><span class="s">Text classification</span><span class="s">openpyxl charts</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>Thousands of free-text driver-app feedback entries arrived every month. Nobody could tell how many were real complaints versus noise, or which hubs needed attention.</p>
+        <h4>What was built</h4>
+        <ul>
+          <li>A report pipeline that maps branches to hubs, filters noise, and <b>classifies free text</b> into actionable categories</li>
+          <li>Styled hub-wise Excel report with summary charts, category breakdowns and cleaned display text</li>
+          <li>Repeatable one-command run for every monthly export</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impact</h4>
+        <p>Feedback reviews turned into a 30-minute meeting with charts instead of a day of reading raw rows.</p>
+        <h4>The demo</h4>
+        <p>Press <b>Classify feedback</b> — each comment gets classified and scored like the report builder's pass.</p>
+      </div>
+    </div>
+    <div class="widget" id="w9">
+      <div class="widget-head"><div class="w-title">Live demo · Feedback Classifier</div><span class="sample">Sample data</span></div>
+      <div class="app">
+        <div class="app-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="t">Feedback Report — classification pass</span></div>
+        <div class="app-body" style="background:#f8fafc;">
+          <div class="fb-item"><div class="txt">"Cab arrived 25 minutes late to the pickup point."</div><div class="out" data-cat="Complaint" data-sent="22"></div></div>
+          <div class="fb-item"><div class="txt">"Very courteous driver, smooth ride overall."</div><div class="out" data-cat="Compliment" data-sent="92"></div></div>
+          <div class="fb-item"><div class="txt">"Please add a child seat option in the app."</div><div class="out" data-cat="Suggestion" data-sent="60"></div></div>
+          <div class="fb-item"><div class="txt">"asdf test test"</div><div class="out" data-cat="Noise (filtered)" data-sent="50"></div></div>
+          <button class="btn sm" onclick="w9Run()">Classify feedback</button>
+        </div>
+      </div>
+      <div class="gate-strip"><svg class="ic"><use href="#ic-lock"/></svg> <span><b>Also inside:</b> hub-wise charts · category trends · noise rules · monthly auto-report —</span><a data-mto="?subject=Feedback%20Analytics%20demo">schedule a demo</a></div>
+    </div>
+  </div>
+
+  <!-- CASE 10 — Marketing Report (real: dark navy executive sheet) -->
+  <div class="case" id="case10">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Analysis · C-Level Reporting</span>
+        <h3>Marketing Performance Report</h3>
+        <div class="client">Client: Skyline Mobility · CEO &amp; business heads</div>
+      </div>
+      <div class="stack"><span class="s">Python</span><span class="s">openpyxl</span><span class="s">Formula-driven sheets</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>Marketing performance for fleet mobility services was scattered across dashboards and exports. Leadership wanted one page they could trust — numbers that recalculate, not a frozen PDF.</p>
+        <h4>What was built</h4>
+        <ul>
+          <li>A single-sheet, <b>auto-calculating</b> report: KPI lines, section totals and variance columns driven by live formulas</li>
+          <li>Executive dark-blue layout with input/calc zones clearly separated (green = calculated, blue = inputs)</li>
+          <li>One command rebuilds the whole report each month</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impact</h4>
+        <p>One sheet, one meeting, one source of truth — refresh inputs and every downstream number updates itself.</p>
+        <h4>The demo</h4>
+        <p>The sheet below is in the report's real executive dark-blue theme, with its green calculated cells and blue input zones.</p>
+      </div>
+    </div>
+    <div class="widget" id="w10">
+      <div class="widget-head"><div class="w-title">Live demo · Marketing Report Sheet</div><span class="sample">Sample data</span></div>
+      <div class="app" style="border-color:#0b2545;">
+        <div class="app-bar" style="background:#0A1628; border-bottom-color:#003580;">
+          <span class="d d1"></span><span class="d d2"></span><span class="d d3"></span>
+          <span class="t" style="color:#8ab4f8;">Marketing_Report_2026-06.xlsx — Fleet Mobility Services</span>
+        </div>
+        <div class="app-body" style="background:#0A1628;">
+          <div style="display:flex; gap:7px; margin-bottom:11px; flex-wrap:wrap;">
+            <button class="tab active" style="background:#0047AB; color:#fff; border-color:#0047AB;" onclick="w10View('summary',this)">Summary</button>
+            <button class="tab" style="background:#0f2a4d; color:#8ab4f8; border-color:#1e3a5f;" onclick="w10View('channels',this)">Channels</button>
+            <button class="tab" style="background:#0f2a4d; color:#8ab4f8; border-color:#1e3a5f;" onclick="w10View('roi',this)">ROI &amp; Efficiency</button>
+          </div>
+          <div id="w10view"></div>
+          <div style="display:flex; gap:8px; margin-top:10px; font-size:9px;">
+            <span style="background:#E8F0FE; color:#1e3a5f; padding:3px 10px; border-radius:5px; font-weight:700;">BLUE = INPUT</span>
+            <span style="background:#E8F5E9; color:#14532d; padding:3px 10px; border-radius:5px; font-weight:700;">GREEN = AUTO-CALCULATED</span>
+          </div>
+        </div>
+      </div>
+      <div class="note">Fictional monthly figures — the real report recalculates all rows from its input cells.</div>
+    </div>
+  </div>
+
+  <!-- CASE 11 — Fleet Simulator (real: Excel model look, live) -->
+  <div class="case" id="case11">
+    <div class="case-head">
+      <div class="t">
+        <span class="tag">Model · Planning</span>
+        <h3>Limousine Fleet Business Simulator</h3>
+        <div class="client">Client: Skyline Mobility · New-market business planning</div>
+      </div>
+      <div class="stack"><span class="s">Excel model</span><span class="s">Scenario planning</span><span class="s">P&amp;L projections</span></div>
+    </div>
+    <div class="case-text">
+      <div>
+        <h4>The challenge</h4>
+        <p>Before launching a limousine fleet in a new market, leadership needed to pressure-test the business case: how many vehicles, at what utilization and price, does the venture actually pay back?</p>
+        <h4>What was built</h4>
+        <ul>
+          <li>A scenario simulator: fleet size, utilization and daily-rate inputs flow through cost structure into monthly revenue, costs and profit</li>
+          <li>Clear input/calculated zones so planners could run "what-ifs" themselves in minutes</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impact</h4>
+        <p>Investment debates became scenario conversations — three sliders instead of three spreadsheets.</p>
+        <h4>The demo</h4>
+        <p>This one is fully live — drag the sliders like the model's input cells and watch the calculated zone update.</p>
+      </div>
+    </div>
+    <div class="widget" id="w11">
+      <div class="widget-head"><div class="w-title">Live demo · Fleet Simulator (fully live)</div><span class="sample">Sample model</span></div>
+      <div class="app">
+        <div class="app-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="t">Limousine_Fleet_Simulator.xlsx — Scenario sheet</span></div>
+        <div class="app-body" style="background:#f8fafc;">
+          <div style="background:#E8F0FE; border:1px solid #bfdbfe; border-radius:8px; padding:12px 14px; margin-bottom:11px;">
+            <div style="font-size:9px; font-weight:800; letter-spacing:.12em; color:#1e40af; margin-bottom:8px;">INPUT CELLS</div>
+            <div class="slider-row"><label>Vehicles in fleet <b id="w11v">12</b></label><input type="range" min="3" max="40" value="12" id="s11a" oninput="w11Calc()"></div>
+            <div class="slider-row"><label>Average utilisation <b id="w11u">72%</b></label><input type="range" min="35" max="95" value="72" id="s11b" oninput="w11Calc()"></div>
+            <div class="slider-row" style="margin-bottom:2px;"><label>Average rate / day <b id="w11r">185</b></label><input type="range" min="80" max="350" value="185" id="s11c" oninput="w11Calc()"></div>
+          </div>
+          <div style="background:#E8F5E9; border:1px solid #bbf7d0; border-radius:8px; padding:12px 14px;">
+            <div style="font-size:9px; font-weight:800; letter-spacing:.12em; color:#14532d; margin-bottom:8px;">CALCULATED CELLS — MONTHLY</div>
+            <div class="calc-out" style="background:transparent; border:none; padding:0;">
+              <div class="c"><div class="k" id="w11rev">48.4k</div><div class="l">Revenue</div></div>
+              <div class="c"><div class="k" id="w11cost">34.0k</div><div class="l">Costs</div></div>
+              <div class="c"><div class="k" id="w11prof">14.4k</div><div class="l">Profit</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note">Cost model: 1,150 fixed per vehicle + 34% of revenue (synthetic assumptions).</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div>
+        <div class="sec-label">Get in touch</div>
+        <h2>Find what's leaking in 15 minutes.</h2>
+        <p style="color:var(--muted);">Tell us what feels messy — missed calls, messy spreadsheets, a website that brings nothing. We'll map where the hours and money slip away, in writing, at no cost.</p>
+        <ul>
+          <li>A 15-minute call at your convenience</li>
+          <li>3 concrete fixes, ranked by impact</li>
+          <li>A clear custom quote — no pressure, no pitch deck</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="lbl">Email us</div>
+        <div class="mail"><span class="js-mail"></span></div>
+        <a class="btn" data-mto="?subject=Free%2015-minute%20leak%20check&body=Hi%20Talvex%20Automations%2C%0A%0ABusiness%20name%3A%20%0AWhat%20feels%20messiest%20right%20now%3A%20%0ABest%20time%20for%20a%2015-min%20call%3A%20">Book my free leak check</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-in">
+    <div class="foot-brand">
+      <svg width="36" height="36" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+        <path d="M256 36 L480 424 L362 424 L256 292 L150 424 L32 424 Z" fill="#0f2a44"/>
+        <path d="M178 172 L334 172 L361 218 L282 218 L282 312 L230 312 L230 218 L151 218 Z" fill="#fff"/>
+        <path d="M256 330 L308 424 H204 Z" fill="#14b8a6"/>
+      </svg>
+      <div>
+        <div style="font-weight:800; color:var(--ink2);">Talvex Automations</div>
+        <div style="font-size:12px; color:var(--muted);">Run your business, not your software.</div>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#guarantee">Why Us</a>
+      <a href="#process">How it works</a>
+    </div>
+    <div style="text-align:right;">
+      <a class="btn sm" data-mto="">Contact us</a>
+      <div style="margin-top:9px; font-size:12.5px; color:var(--muted);"><span class="js-mail"></span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ EMAIL (dynamic — immune to proxy email-obfuscation) ============ */
+var MAIL = 'talvex' + 'automations@gmail.com';
+function hydrateMail(){
+  document.querySelectorAll('.js-mail').forEach(function(e){ e.textContent = MAIL; });
+  document.querySelectorAll('[data-mto]').forEach(function(a){ a.href = 'mailto:' + MAIL + (a.getAttribute('data-mto') || ''); });
+}
+
+/* ============ SCROLL REVEAL ============ */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, {threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+/* ============ PROJECT MODAL ============ */
+function openProject(id){
+  var node = document.getElementById(id);
+  if (!node) return;
+  document.getElementById('modalBody').appendChild(node);
+  document.getElementById('projModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.querySelector('.modal-panel').scrollTop = 0;
+}
+function closeProject(){
+  var body = document.getElementById('modalBody');
+  while (body.firstChild) document.getElementById('vault').appendChild(body.firstChild);
+  document.getElementById('projModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeProject(); });
+
+/* ============ CRD CONSOLE REPLICA (showpiece) ============ */
+var CRD_OPEN = {overview:1, booking:1, revenue:1, target:1, clients:1, hubs:1};
+var CRD_VISITED = {};
+
+(function initCrd(){
+  var w = document.getElementById('crd');
+  w.style.position = 'relative';
+  w.insertAdjacentHTML('beforeend', '<div class="crd-toast" id="crdToast"></div>');
+})();
+
+function crdToast(msg){
+  var t = document.getElementById('crdToast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+function crdProgress(){
+  var keys = Object.keys(CRD_OPEN), seen = 0;
+  keys.forEach(function(k){ if (CRD_VISITED[k]) seen++; });
+  var pct = Math.round(seen / keys.length * 100);
+  document.getElementById('crdProg').style.width = pct + '%';
+  document.getElementById('crdPct').textContent = pct + '%';
+  if (seen === 4) crdToast('You have explored half of the public console — the rest sits behind the demo wall');
+}
+
+function crdNav(btn, name){
+  document.querySelectorAll('#crdSide .crd-item').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  var m = btn.getAttribute('data-m');
+  CRD_VISITED[m] = 1;
+  crdProgress();
+  document.getElementById('crdView').innerHTML = CRD_OPEN[m] ? CRD_VIEWS[m]() : crdLockView(name);
+  hydrateMail();
+}
+
+function crdLockView(name){
+  return '<div class="crd-lock">' +
+    '<div class="blurprev">' +
+      '<div style="display:flex;gap:10px;margin-bottom:10px;">' +
+        '<div style="flex:1;height:70px;background:#e0e7ff;border-radius:10px;"></div>' +
+        '<div style="flex:1;height:70px;background:#c7d2fe;border-radius:10px;"></div>' +
+        '<div style="flex:1;height:70px;background:#ddd6fe;border-radius:10px;"></div>' +
+      '</div>' +
+      '<div style="height:220px;background:linear-gradient(180deg,#e0e7ff,#eef2ff);border-radius:10px;"></div>' +
+    '</div>' +
+    '<div class="crd-lock-inner">' +
+      '<div class="lock-icon"><svg class="ic"><use href="#ic-lock"/></svg></div>' +
+      '<h5>' + name + ' is part of the live walkthrough</h5>' +
+      '<p>You have reached the demo wall — by design. This console protects the analytics design and workflows we have built. In a 20-minute live session we open <b>every</b> module: ' +
+      'Client Retention · Entity Deep-Dive · KAM Performance · Leakage Analytics · New Sales · Forecasting · Quarterly Report · Audit Log · User Management.</p>' +
+      '<a class="btn" data-mto="?subject=Live%20console%20demo%20request&body=Hi%20Talvex%20Automations%2C%0A%0AI%20explored%20the%20console%20demo%20and%20want%20the%20full%20walkthrough.%20Best%20time%3A%20">Schedule a live demo</a>' +
+      '<div class="mini">20-minute walkthrough · every module · no pitch unless you ask</div>' +
+    '</div></div>';
+}
+
+/* Google-Charts-style SVG chart */
+function crdChart(pts, labels){
+  var w = 520, h = 150, padL = 38, padB = 22, padT = 12, padR = 8;
+  var max = Math.max.apply(null, pts) * 1.08, min = 0;
+  var iw = w - padL - padR, ih = h - padT - padB;
+  var coords = pts.map(function(p, i){
+    var x = padL + Math.round(i * (iw / (pts.length - 1)));
+    var y = padT + ih - Math.round((p - min) / (max - min || 1) * ih);
+    return [x, y];
+  });
+  var grid = '', gLabels = '';
+  for (var g = 0; g <= 3; g++) {
+    var gy = padT + Math.round(ih / 3 * g);
+    grid += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>';
+    var gv = Math.round((max - (max / 3 * g)) / 1000) + 'k';
+    gLabels += '<text x="' + (padL - 6) + '" y="' + (gy + 3) + '" text-anchor="end" font-size="8" fill="#94a3b8">' + gv + '</text>';
+  }
+  var poly = coords.map(function(c){ return c.join(','); }).join(' ');
+  var area = 'M' + coords[0][0] + ',' + (padT + ih) + ' L' + poly.split(' ').join(' L') + ' L' + coords[coords.length-1][0] + ',' + (padT + ih) + ' Z';
+  var dots = coords.map(function(c, i){
+    return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="3.6" fill="#fff" stroke="#4f46e5" stroke-width="2"><title>' + (labels ? labels[i] + ': ' : '') + pts[i].toLocaleString() + '</title></circle>';
+  }).join('');
+  var xLabels = (labels || []).map(function(l, i){
+    return '<text x="' + coords[i][0] + '" y="' + (h - 6) + '" text-anchor="middle" font-size="8" fill="#94a3b8">' + l + '</text>';
+  }).join('');
+  return '<svg class="chart-svg" viewBox="0 0 ' + w + ' ' + h + '">' +
+    '<defs><linearGradient id="carea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".22"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>' +
+    grid + gLabels +
+    '<path d="' + area + '" fill="url(#carea)"/>' +
+    '<polyline points="' + poly + '" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    dots + xLabels +
+    '<text x="' + padL + '" y="' + (padT - 2) + '" font-size="8" fill="#4f46e5" font-weight="700">■ Bookings</text></svg>';
+}
+
+function crdBars(rows, color){
+  return rows.map(function(r){
+    return '<div class="p-row"><span class="lbl">' + r[0] + '</span><div class="p-track"><div class="p-fill" style="width:' + r[1] + '%;' + (color ? ' background:' + color + ';' : '') + '"></div></div><span class="val">' + r[2] + '</span></div>';
+  }).join('');
+}
+
+var CRD_VIEWS = {
+  overview: function(){
+    return '<h5>Overview — Quarter Jul–Sep 2026</h5><div class="sub">All hubs · All entities · last refreshed 09:42</div>' +
+      '<div class="kpi-row">' +
+        '<div class="kpi"><div class="k">24,530</div><div class="l">Bookings</div><div class="d up">▲ 4.1% vs prev qtr</div></div>' +
+        '<div class="kpi"><div class="k">4.24M</div><div class="l">Revenue</div><div class="d up">▲ 6.8% vs prev qtr</div></div>' +
+        '<div class="kpi"><div class="k">94.2%</div><div class="l">On-time rate</div><div class="d up">▲ 1.1 pts</div></div>' +
+        '<div class="kpi"><div class="k">412</div><div class="l">Active accounts</div><div class="d up">▲ 9 new</div></div>' +
+      '</div>' +
+      '<div class="panel"><div class="ph">Booking trend — last 6 months</div>' +
+        crdChart([7180, 7640, 8020, 7890, 8210, 8430], ['Apr','May','Jun','Jul','Aug','Sep']) + '</div>' +
+      '<div class="panel"><div class="ph">Hub-wise bookings</div>' +
+        crdBars([['Harbor City',100,'6,420'],['Northgate',81,'5,180'],['Lakeview',66,'4,210'],['Rosewood',55,'3,560'],['Southport',41,'2,610']]) + '</div>';
+  },
+  booking: function(){
+    return '<h5>Booking Analytics</h5><div class="sub">Quarter Jul–Sep 2026 · all service types</div>' +
+      '<div class="kpi-row">' +
+        '<div class="kpi"><div class="k">24,530</div><div class="l">Total bookings</div><div class="d up">▲ 4.1%</div></div>' +
+        '<div class="kpi"><div class="k">267</div><div class="l">Avg per day</div><div class="d up">▲ 11</div></div>' +
+        '<div class="kpi"><div class="k">18–20h</div><div class="l">Peak window</div><div class="d up">stable</div></div>' +
+        '<div class="kpi"><div class="k">3.2%</div><div class="l">Cancellation rate</div><div class="d up">▼ 0.4 pts</div></div>' +
+      '</div>' +
+      '<div class="panel"><div class="ph">Monthly volume</div>' +
+        crdBars([['Jul',94,'7,890'],['Aug',98,'8,210'],['Sep',100,'8,430'],['Q1 avg',89,'7,613']], '#8b5cf6') + '</div>' +
+      '<div class="panel"><div class="ph">Service mix</div><table class="l-tbl"><tr><th>Service type</th><th>Bookings</th><th>Share</th><th>Trend</th></tr>' +
+        '<tr><td>Airport Transfer</td><td>8,940</td><td>36%</td><td><span class="l-badge lb-green">▲ 6%</span></td></tr>' +
+        '<tr><td>City Rides</td><td>6,720</td><td>27%</td><td><span class="l-badge lb-green">▲ 3%</span></td></tr>' +
+        '<tr><td>Employee Transport</td><td>5,310</td><td>22%</td><td><span class="l-badge lb-gray">flat</span></td></tr>' +
+        '<tr><td>Events &amp; Delegates</td><td>2,280</td><td>9%</td><td><span class="l-badge lb-green">▲ 11%</span></td></tr>' +
+        '<tr><td>Luxury / Fleet</td><td>1,280</td><td>5%</td><td><span class="l-badge lb-red">▼ 2%</span></td></tr></table></div>';
+  },
+  revenue: function(){
+    return '<h5>Revenue Analytics</h5><div class="sub">Quarter Jul–Sep 2026 · recognised revenue</div>' +
+      '<div class="kpi-row">' +
+        '<div class="kpi"><div class="k">4.24M</div><div class="l">Revenue</div><div class="d up">▲ 6.8%</div></div>' +
+        '<div class="kpi"><div class="k">173</div><div class="l">Avg booking value</div><div class="d up">▲ 2.0%</div></div>' +
+        '<div class="kpi"><div class="k">318k</div><div class="l">New-business revenue</div><div class="d up">▲ 12.4%</div></div>' +
+        '<div class="kpi"><div class="k">96.1%</div><div class="l">Collection rate</div><div class="d down">▼ 0.8 pts</div></div>' +
+      '</div>' +
+      '<div class="panel"><div class="ph">Monthly revenue</div>' +
+        crdBars([['Jul',92,'1.36M'],['Aug',96,'1.41M'],['Sep',100,'1.47M']]) + '</div>' +
+      '<div class="panel"><div class="ph">Revenue by source</div><table class="l-tbl"><tr><th>Source</th><th>Revenue</th><th>Share</th><th>Trend</th></tr>' +
+        '<tr><td>Corporate contracts</td><td>2.31M</td><td>54%</td><td><span class="l-badge lb-green">▲ 8%</span></td></tr>' +
+        '<tr><td>Ad-hoc bookings</td><td>1.12M</td><td>27%</td><td><span class="l-badge lb-green">▲ 4%</span></td></tr>' +
+        '<tr><td>Event packages</td><td>540k</td><td>13%</td><td><span class="l-badge lb-green">▲ 11%</span></td></tr>' +
+        '<tr><td>SLA add-ons</td><td>270k</td><td>6%</td><td><span class="l-badge lb-gray">flat</span></td></tr></table></div>';
+  },
+  target: function(){
+    return '<h5>Target vs Actual</h5><div class="sub">Quarter Jul–Sep 2026 · bookings targets</div>' +
+      '<div class="panel"><div class="ph">Overall attainment — 101.4% of target</div>' +
+        '<div class="p-row"><span class="lbl">Target 24,200</span><div class="p-track" style="height:14px;"><div class="p-fill g" style="width:100%"></div></div><span class="val">24,530</span></div></div>' +
+      '<div class="panel"><div class="ph">Hub-wise</div><table class="l-tbl"><tr><th>Hub</th><th>Target</th><th>Actual</th><th>Attainment</th></tr>' +
+        '<tr><td>Harbor City</td><td>6,200</td><td>6,420</td><td><span class="l-badge lb-green">104%</span></td></tr>' +
+        '<tr><td>Northgate</td><td>5,300</td><td>5,180</td><td><span class="l-badge lb-amber">98%</span></td></tr>' +
+        '<tr><td>Lakeview</td><td>4,000</td><td>4,210</td><td><span class="l-badge lb-green">105%</span></td></tr>' +
+        '<tr><td>Rosewood</td><td>3,700</td><td>3,560</td><td><span class="l-badge lb-amber">96%</span></td></tr>' +
+        '<tr><td>Southport</td><td>2,500</td><td>2,610</td><td><span class="l-badge lb-green">104%</span></td></tr>' +
+        '<tr><td>Hillcrest</td><td>1,600</td><td>1,510</td><td><span class="l-badge lb-red">94%</span></td></tr>' +
+        '<tr><td>Riverdale</td><td>900</td><td>1,040</td><td><span class="l-badge lb-green">116%</span></td></tr></table></div>';
+  },
+  clients: function(){
+    return '<h5>Top Clients</h5><div class="sub">Quarter Jul–Sep 2026 · by recognised revenue</div>' +
+      '<div class="panel"><table class="l-tbl"><tr><th>#</th><th>Client</th><th>Revenue</th><th>Share</th><th>Trend</th></tr>' +
+        '<tr><td>1</td><td>Meridian Bank</td><td>310k</td><td>7.3%</td><td><span class="l-badge lb-green">▲ 9%</span></td></tr>' +
+        '<tr><td>2</td><td>Atlas Financial</td><td>205k</td><td>4.8%</td><td><span class="l-badge lb-green">▲ 5%</span></td></tr>' +
+        '<tr><td>3</td><td>Harbor Foods Group</td><td>126k</td><td>3.0%</td><td><span class="l-badge lb-green">▲ 12%</span></td></tr>' +
+        '<tr><td>4</td><td>Lakeview Hotels</td><td>96k</td><td>2.3%</td><td><span class="l-badge lb-gray">flat</span></td></tr>' +
+        '<tr><td>5</td><td>Northwind Retail</td><td>84k</td><td>2.0%</td><td><span class="l-badge lb-red">▼ 3%</span></td></tr></table></div>' +
+      '<div class="panel"><div class="ph">Share of quarter revenue</div>' +
+        crdBars([['Meridian',100,'7.3%'],['Atlas',66,'4.8%'],['Harbor Foods',41,'3.0%'],['Lakeview',31,'2.3%'],['Northwind',27,'2.0%']], '#8b5cf6') + '</div>';
+  },
+  hubs: function(){
+    return '<h5>Hub Performance</h5><div class="sub">Quarter Jul–Sep 2026 · all hubs</div>' +
+      '<div class="panel"><div class="ph">Bookings by hub</div>' +
+        crdBars([['Harbor City',100,'6,420'],['Northgate',81,'5,180'],['Lakeview',66,'4,210'],['Rosewood',55,'3,560'],['Southport',41,'2,610'],['Hillcrest',24,'1,510'],['Riverdale',16,'1,040']]) + '</div>' +
+      '<div class="panel"><table class="l-tbl"><tr><th>Hub</th><th>Revenue</th><th>On-time</th><th>Health</th></tr>' +
+        '<tr><td>Harbor City</td><td>1.12M</td><td>95.1%</td><td><span class="l-badge lb-green">Strong</span></td></tr>' +
+        '<tr><td>Northgate</td><td>0.92M</td><td>93.8%</td><td><span class="l-badge lb-green">Strong</span></td></tr>' +
+        '<tr><td>Lakeview</td><td>0.74M</td><td>94.9%</td><td><span class="l-badge lb-green">Strong</span></td></tr>' +
+        '<tr><td>Rosewood</td><td>0.61M</td><td>92.6%</td><td><span class="l-badge lb-amber">Watch</span></td></tr>' +
+        '<tr><td>Southport</td><td>0.46M</td><td>95.4%</td><td><span class="l-badge lb-green">Strong</span></td></tr>' +
+        '<tr><td>Hillcrest</td><td>0.25M</td><td>91.8%</td><td><span class="l-badge lb-red">Act</span></td></tr>' +
+        '<tr><td>Riverdale</td><td>0.14M</td><td>93.1%</td><td><span class="l-badge lb-amber">Watch</span></td></tr></table></div>';
+  }
+};
+
+/* ============ W2 — Sales Connect (multi-view) ============ */
+var W2 = [
+  {co:'Northwind Retail', val:'84k', seg:'corp', col:0},
+  {co:'Bluebird Clinics', val:'22k', seg:'smb', col:0},
+  {co:'Harbor Foods Group', val:'126k', seg:'corp', col:1},
+  {co:'Rosewood Gyms', val:'18k', seg:'smb', col:1},
+  {co:'Meridian Bank', val:'310k', seg:'corp', col:2},
+  {co:'Lakeview Hotels', val:'96k', seg:'corp', col:2},
+  {co:'Southport Motors', val:'41k', seg:'smb', col:3},
+  {co:'Atlas Financial', val:'205k', seg:'corp', col:3}
+];
+var w2seg = 'all';
+
+function w2View(v, btn){
+  document.querySelectorAll('#w2 .tab').forEach(function(b){ b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  var el = document.getElementById('w2view');
+  if (v === 'pipeline') return w2render(el);
+  if (v === 'activities') {
+    el.innerHTML =
+      '<div class="panel"><div class="ph">Activity timeline — auto-logged from email &amp; calls</div><table class="l-tbl">' +
+      '<tr><th>When</th><th>Contact</th><th>Type</th><th>Owner</th><th>Outcome</th></tr>' +
+      '<tr><td>Today 09:12</td><td>Meridian Bank · P. Sharma</td><td>Call</td><td>A. Nair</td><td><span class="l-badge lb-green">Meeting set</span></td></tr>' +
+      '<tr><td>Today 08:40</td><td>Harbor Foods · R. Menon</td><td>Email</td><td>S. Rao</td><td><span class="l-badge lb-blue">Proposal sent</span></td></tr>' +
+      '<tr><td>Yesterday 17:05</td><td>Lakeview Hotels · T. Iyer</td><td>Meeting</td><td>M. Chen</td><td><span class="l-badge lb-amber">Negotiating</span></td></tr>' +
+      '<tr><td>Yesterday 14:22</td><td>Northwind Retail · K. Bose</td><td>Call</td><td>A. Nair</td><td><span class="l-badge lb-gray">Follow-up due</span></td></tr>' +
+      '<tr><td>2 days ago</td><td>Bluebird Clinics · S. Patel</td><td>Email</td><td>S. Rao</td><td><span class="l-badge lb-green">Qualified</span></td></tr>' +
+      '<tr><td>3 days ago</td><td>Atlas Financial · D. Kumar</td><td>Meeting</td><td>M. Chen</td><td><span class="l-badge lb-green">Won</span></td></tr>' +
+      '</table></div>' +
+      '<div class="panel"><div class="ph">Follow-ups due today</div>' +
+      '<div class="p-row"><span class="lbl">Northwind Retail</span><div class="p-track"><div class="p-fill o" style="width:82%"></div></div><span class="val">2:00 pm</span></div>' +
+      '<div class="p-row"><span class="lbl">Rosewood Gyms</span><div class="p-track"><div class="p-fill o" style="width:55%"></div></div><span class="val">4:30 pm</span></div>' +
+      '<div class="p-row"><span class="lbl">Southport Motors</span><div class="p-track"><div class="p-fill r" style="width:96%"></div></div><span class="val">overdue</span></div></div>';
+    return;
+  }
+  if (v === 'crm') {
+    el.innerHTML =
+      '<div class="panel"><div class="ph">Freshsales CRM — two-way sync</div>' +
+      '<div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:11px;">' +
+      '<div class="kpi" style="flex:1;"><div class="k">Sales Connect</div><div class="l">source of truth</div></div>' +
+      '<svg class="ic-b" style="color:#4c6ef5;"><use href="#ic-repeat"/></svg>' +
+      '<div class="kpi" style="flex:1;"><div class="k">Freshsales</div><div class="l">last sync 2 min ago</div></div></div>' +
+      '<button class="btn sm" onclick="w2Sync(this)">Run sync now</button>' +
+      '<div class="log" id="w2log" style="margin-top:10px;">&gt; sync idle · last run completed 09:40</div></div>' +
+      '<div class="panel"><div class="ph">Recently synced records</div><table class="l-tbl">' +
+      '<tr><th>Record</th><th>Type</th><th>Direction</th><th>Status</th></tr>' +
+      '<tr><td>Meridian Bank — Q4 transport program</td><td>Opportunity</td><td>Push</td><td><span class="l-badge lb-green">Synced</span></td></tr>' +
+      '<tr><td>Harbor Foods — new enquiry</td><td>Lead</td><td>Pull</td><td><span class="l-badge lb-green">Synced</span></td></tr>' +
+      '<tr><td>Lakeview Hotels — quote v2</td><td>Quote</td><td>Push</td><td><span class="l-badge lb-amber">Conflict resolved</span></td></tr>' +
+      '</table></div>';
+    return;
+  }
+  if (v === 'analytics') {
+    el.innerHTML =
+      '<div class="kpi-row">' +
+      '<div class="kpi"><div class="k">26%</div><div class="l">Win rate</div><div class="d up">▲ 3 pts</div></div>' +
+      '<div class="kpi"><div class="k">21 days</div><div class="l">Avg sales cycle</div><div class="d up">▼ 4 days</div></div>' +
+      '<div class="kpi"><div class="k">870k</div><div class="l">Open pipeline</div><div class="d up">▲ 9%</div></div>' +
+      '<div class="kpi"><div class="k">64</div><div class="l">Activities / week</div><div class="d up">▲ 12</div></div>' +
+      '</div>' +
+      '<div class="panel"><div class="ph">Win rate by segment</div>' +
+      '<div class="p-row"><span class="lbl">Corporate</span><div class="p-track"><div class="p-fill" style="width:62%"></div></div><span class="val">31%</span></div>' +
+      '<div class="p-row"><span class="lbl">SMB</span><div class="p-track"><div class="p-fill" style="width:38%"></div></div><span class="val">19%</span></div></div>' +
+      '<div class="panel"><div class="ph">Stage conversion</div><table class="l-tbl">' +
+      '<tr><th>Stage</th><th>Deals</th><th>Conversion</th><th>Avg days</th></tr>' +
+      '<tr><td>Qualify → Proposal</td><td>42</td><td><span class="l-badge lb-green">62%</span></td><td>6</td></tr>' +
+      '<tr><td>Proposal → Negotiation</td><td>26</td><td><span class="l-badge lb-amber">48%</span></td><td>8</td></tr>' +
+      '<tr><td>Negotiation → Won</td><td>14</td><td><span class="l-badge lb-green">54%</span></td><td>7</td></tr></table></div>';
+  }
+}
+
+function w2render(el){
+  var chips = [['all','All segments'],['corp','Corporate'],['smb','SMB']], html = '<div style="display:flex; gap:7px; margin-bottom:11px; flex-wrap:wrap;">';
+  chips.forEach(function(c){
+    html += '<button class="chip' + (w2seg === c[0] ? ' active' : '') + '" onclick="w2Filter(\'' + c[0] + '\')">' + c[1] + '</button>';
+  });
+  html += '</div><div class="kanban">';
+  var cols = ['Qualify','Proposal','Negotiation','Won'];
+  for (var c2 = 0; c2 < 4; c2++) {
+    html += '<div class="kcol"><div class="h">' + cols[c2] + '</div>';
+    W2.forEach(function(d){
+      if (d.col === c2 && (w2seg === 'all' || d.seg === w2seg))
+        html += '<div class="kcard"><b>' + d.co + '</b><span>' + d.val + ' · ' + (d.seg === 'corp' ? 'Corporate' : 'SMB') + '</span></div>';
+    });
+    html += '</div>';
+  }
+  el.innerHTML = html + '</div>';
+}
+
+function w2Filter(seg){ w2seg = seg; w2render(document.getElementById('w2view')); }
+
+function w2Sync(btn){
+  btn.disabled = true; btn.textContent = 'Syncing…';
+  var steps = ['&gt; connecting to CRM… ok', '&gt; pushing 3 updated opportunities', '&gt; pulling 2 new leads',
+               '&gt; conflicts resolved: 1 (latest wins)', '&gt; sync complete · 09:42'];
+  var log = document.getElementById('w2log');
+  log.innerHTML = '';
+  steps.forEach(function(s, i){
+    setTimeout(function(){
+      log.innerHTML += s + '<br>';
+      if (i === steps.length - 1) { btn.disabled = false; btn.textContent = 'Run sync again'; }
+    }, 350 * (i + 1));
+  });
+}
+
+/* ============ W3 — Bid pipeline (navy/orange real look) ============ */
+var W3 = [
+  ['RFx-2026-041','Harbor Foods Group','RFP','A. Nair','12 Dec','open'],
+  ['RFx-2026-044','Northwind Retail','RFI','S. Rao','18 Dec','open'],
+  ['RFx-2026-036','Meridian Bank','RFP','A. Nair','28 Nov','submitted'],
+  ['RFx-2026-031','Lakeview Hotels','RFQ','M. Chen','09 Nov','won'],
+  ['RFx-2026-028','Atlas Financial','RFP','S. Rao','02 Nov','lost'],
+  ['RFx-2026-025','Southport Motors','RFI','M. Chen','24 Oct','won']
+];
+function w3Filter(st, btn){
+  document.querySelectorAll('#w3 .chip').forEach(function(b){ b.classList.remove('active'); b.style.background=''; b.style.color=''; b.style.borderColor=''; });
+  btn.classList.add('active');
+  btn.style.background = '#202f62'; btn.style.color = '#fff'; btn.style.borderColor = '#202f62';
+  var rows = '<tr><th>RFx ID</th><th>Company</th><th>Type</th><th>Owner</th><th>Due</th><th>Status</th></tr>';
+  W3.forEach(function(r){
+    if (st === 'all' || r[5] === st) {
+      var map = {open:'lb-blue', submitted:'lb-amber', won:'lb-green', lost:'lb-red'};
+      rows += '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td><span class="l-badge ' + map[r[5]] + '">' + r[5].toUpperCase() + '</span></td></tr>';
+    }
+  });
+  document.getElementById('w3tbl').innerHTML = rows;
+}
+
+/* ============ W4 — Outreach batch sender ============ */
+var w4n = 0;
+function w4Send(btn){
+  w4n = Math.min(w4n + 250, 1200);
+  document.getElementById('w4log').innerHTML =
+    '&gt; sending batch… ' + w4n + ' / 1,200 processed<br>&gt; ' +
+    (w4n < 1200 ? 'follow-ups queued for day 3 · opens tracked' : 'campaign complete · 94 replies routed to owners');
+  if (w4n >= 1200) btn.disabled = true;
+}
+
+/* ============ W6 — Daily report runner ============ */
+function w6Run(){
+  var log = document.getElementById('w6log'), btn = document.getElementById('w6btn');
+  btn.disabled = true; btn.textContent = 'Running…';
+  document.getElementById('w6tbl').style.display = 'none';
+  var steps = [
+    '&gt; scheduler triggered 06:00 · run #1,204',
+    '&gt; authenticating platform sessions… ok',
+    '&gt; fetching RideLink earnings… 142 trips',
+    '&gt; fetching SwiftCab performance… 97 trips',
+    '&gt; 2 new drivers detected → registry updated',
+    '&gt; building combined daily report… done',
+    '&gt; delivered to operations · completed 06:02'
+  ];
+  log.innerHTML = '';
+  steps.forEach(function(s, i){
+    setTimeout(function(){
+      log.innerHTML += s + '<br>';
+      if (i === steps.length - 1) {
+        document.getElementById('w6tbl').style.display = '';
+        btn.disabled = false; btn.textContent = 'Run again';
+      }
+    }, 450 * (i + 1));
+  });
+}
+
+/* ============ W7 — Deck builder ============ */
+function w7Gen(){
+  var btn = document.getElementById('w7btn');
+  btn.disabled = true; btn.textContent = 'Building deck…';
+  var slides = document.querySelectorAll('#w7slides .slide');
+  slides.forEach(function(s){ s.classList.remove('show'); });
+  slides.forEach(function(s, i){
+    setTimeout(function(){
+      s.classList.add('show');
+      if (i === slides.length - 1) { btn.disabled = false; btn.textContent = 'Generate again'; }
+    }, 220 * i);
+  });
+}
+
+/* ============ W8 — Airport slot chart ============ */
+var W8 = {
+  '60': [['06-07',52],['07-08',74],['08-09',88],['09-10',70],['10-11',58],['11-12',47],['17-18',66],['18-19',81]],
+  '30': [['06:30',26],['07:00',38],['07:30',41],['08:00',46],['08:30',39],['09:00',35],['17:30',33],['18:00',44]]
+};
+function w8Slice(size, btn){
+  document.querySelectorAll('#w8 .tab').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  var h = '';
+  W8[size].forEach(function(x){
+    h += '<div class="p-row"><span class="lbl">' + x[0] + '</span><div class="p-track"><div class="p-fill" style="width:' + x[1] + '%; background:#6366f1;"></div></div><span class="val">' + Math.round(x[1] * 2.6) + '</span></div>';
+  });
+  document.getElementById('w8bars').innerHTML = h;
+}
+
+/* ============ W9 — Feedback classifier ============ */
+function w9Run(){
+  document.querySelectorAll('#w9 .out').forEach(function(o, i){
+    setTimeout(function(){
+      var cat = o.getAttribute('data-cat'), sent = +o.getAttribute('data-sent');
+      var map = {'Complaint':'lb-red','Compliment':'lb-green','Suggestion':'lb-amber','Noise (filtered)':'lb-gray'};
+      o.innerHTML = '<span class="l-badge ' + map[cat] + '">' + cat + '</span><div class="sent-track"><div class="sent-fill" style="width:' + sent + '%; background:' + (sent > 70 ? '#10b981' : sent < 40 ? '#ef4444' : '#f59e0b') + ';"></div></div><span style="font-size:9px; color:#64748b;">sentiment ' + sent + '</span>';
+    }, 300 * i);
+  });
+}
+
+/* ============ W11 — Fleet simulator ============ */
+function w11Calc(){
+  var v = +document.getElementById('s11a').value,
+      u = +document.getElementById('s11b').value,
+      r = +document.getElementById('s11c').value;
+  document.getElementById('w11v').textContent = v;
+  document.getElementById('w11u').textContent = u + '%';
+  document.getElementById('w11r').textContent = r;
+  var rev = v * 30 * (u / 100) * r;
+  var cost = v * 1150 + rev * 0.34;
+  var prof = rev - cost;
+  document.getElementById('w11rev').textContent = (rev / 1000).toFixed(1) + 'k';
+  document.getElementById('w11cost').textContent = (cost / 1000).toFixed(1) + 'k';
+  document.getElementById('w11prof').textContent = (prof / 1000).toFixed(1) + 'k';
+}
+
+/* ============ W5 — ETS (multi-view) ============ */
+function w5View(v, btn){
+  document.querySelectorAll('#w5 .tab').forEach(function(b){ b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  var el = document.getElementById('w5view');
+  if (v === 'shifts') {
+    el.innerHTML =
+      '<div class="kpi-row">' +
+      '<div class="kpi" style="border-color:#dbeafe;"><div class="k">18,420</div><div class="l">Trips / quarter</div><div class="d up">▲ 6.2% vs prev</div></div>' +
+      '<div class="kpi" style="border-color:#dbeafe;"><div class="k">94.1%</div><div class="l">On-time arrival</div><div class="d up">▲ 1.4 pts</div></div>' +
+      '<div class="kpi" style="border-color:#dbeafe;"><div class="k">91.7%</div><div class="l">On-time departure</div><div class="d down">▼ 0.6 pts</div></div>' +
+      '<div class="kpi" style="border-color:#dbeafe;"><div class="k">26%</div><div class="l">Night-shift share</div><div class="d up">▲ 2 pts</div></div>' +
+      '</div>' +
+      '<div class="panel" style="border-color:#dbeafe;"><div class="ph">Trip distribution</div><div class="donut-wrap">' +
+      '<svg width="128" height="128" viewBox="0 0 42 42">' +
+      '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#e0f2fe" stroke-width="6"/>' +
+      '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#2563eb" stroke-width="6" stroke-dasharray="62 38" stroke-dashoffset="25" stroke-linecap="round"/>' +
+      '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#0ea5e9" stroke-width="6" stroke-dasharray="26 74" stroke-dashoffset="-37" stroke-linecap="round"/>' +
+      '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#67e8f9" stroke-width="6" stroke-dasharray="12 88" stroke-dashoffset="-63" stroke-linecap="round"/>' +
+      '<text x="21" y="20.4" text-anchor="middle" font-size="4.6" font-weight="800" fill="#0b2545">18.4k</text>' +
+      '<text x="21" y="25" text-anchor="middle" font-size="2.4" fill="#5b708e">TRIPS</text></svg>' +
+      '<div class="legend"><div class="li"><span class="sw" style="background:#2563eb;"></span> Day shift — 62%</div>' +
+      '<div class="li"><span class="sw" style="background:#0ea5e9;"></span> Night shift — 26%</div>' +
+      '<div class="li"><span class="sw" style="background:#67e8f9;"></span> Split shift — 12%</div></div>' +
+      '<div style="flex:1; min-width:190px;">' +
+      '<div class="p-row"><span class="lbl">Morning</span><div class="p-track"><div class="p-fill" style="width:88%; background:#2563eb;"></div></div><span class="val">5,210</span></div>' +
+      '<div class="p-row"><span class="lbl">Evening</span><div class="p-track"><div class="p-fill" style="width:76%; background:#0ea5e9;"></div></div><span class="val">4,480</span></div>' +
+      '<div class="p-row"><span class="lbl">Night</span><div class="p-track"><div class="p-fill" style="width:58%; background:#38bdf8;"></div></div><span class="val">3,390</span></div>' +
+      '<div class="p-row"><span class="lbl">Late night</span><div class="p-track"><div class="p-fill" style="width:31%; background:#67e8f9;"></div></div><span class="val">1,820</span></div>' +
+      '</div></div></div>';
+    return;
+  }
+  if (v === 'routes') {
+    el.innerHTML =
+      '<div class="panel" style="border-color:#dbeafe;"><div class="ph">Top routes — trips &amp; seat utilisation</div><table class="l-tbl">' +
+      '<tr><th>Route</th><th>Trips</th><th>Utilisation</th><th>On-time</th></tr>' +
+      '<tr><td>Harbor City → IT Park North</td><td>2,140</td><td><div class="p-track" style="width:90px; display:inline-block; vertical-align:middle;"><div class="p-fill" style="width:92%; background:#2563eb;"></div></div> 92%</td><td><span class="l-badge lb-green">96%</span></td></tr>' +
+      '<tr><td>Northgate → Tech Campus</td><td>1,880</td><td><div class="p-track" style="width:90px; display:inline-block; vertical-align:middle;"><div class="p-fill" style="width:84%; background:#2563eb;"></div></div> 84%</td><td><span class="l-badge lb-green">94%</span></td></tr>' +
+      '<tr><td>Lakeview → Metro Central</td><td>1,520</td><td><div class="p-track" style="width:90px; display:inline-block; vertical-align:middle;"><div class="p-fill" style="width:78%; background:#0ea5e9;"></div></div> 78%</td><td><span class="l-badge lb-amber">91%</span></td></tr>' +
+      '<tr><td>Rosewood → Business District</td><td>1,260</td><td><div class="p-track" style="width:90px; display:inline-block; vertical-align:middle;"><div class="p-fill" style="width:66%; background:#0ea5e9;"></div></div> 66%</td><td><span class="l-badge lb-amber">90%</span></td></tr>' +
+      '<tr><td>Southport → Airport Corridor</td><td>940</td><td><div class="p-track" style="width:90px; display:inline-block; vertical-align:middle;"><div class="p-fill" style="width:71%; background:#38bdf8;"></div></div> 71%</td><td><span class="l-badge lb-green">95%</span></td></tr>' +
+      '</table></div>' +
+      '<div class="panel" style="border-color:#dbeafe;"><div class="ph">Vehicle utilisation</div>' +
+      '<div class="p-row"><span class="lbl">45-seater</span><div class="p-track"><div class="p-fill" style="width:86%; background:#2563eb;"></div></div><span class="val">86%</span></div>' +
+      '<div class="p-row"><span class="lbl">32-seater</span><div class="p-track"><div class="p-fill" style="width:74%; background:#0ea5e9;"></div></div><span class="val">74%</span></div>' +
+      '<div class="p-row"><span class="lbl">12-seater</span><div class="p-track"><div class="p-fill" style="width:58%; background:#38bdf8;"></div></div><span class="val">58%</span></div>' +
+      '<div class="p-row"><span class="lbl">Sedan</span><div class="p-track"><div class="p-fill" style="width:41%; background:#67e8f9;"></div></div><span class="val">41%</span></div></div>';
+    return;
+  }
+  if (v === 'targets') {
+    el.innerHTML =
+      '<div class="panel" style="border-color:#dbeafe;"><div class="ph">Targets vs actual — trips by city</div>' +
+      '<div class="p-row"><span class="lbl">Harbor City</span><div class="p-track"><div class="p-fill" style="width:100%; background:#2563eb;"></div></div><span class="val">106%</span></div>' +
+      '<div class="p-row"><span class="lbl">Northgate</span><div class="p-track"><div class="p-fill" style="width:97%; background:#0ea5e9;"></div></div><span class="val">97%</span></div>' +
+      '<div class="p-row"><span class="lbl">Lakeview</span><div class="p-track"><div class="p-fill" style="width:102%; background:#2563eb;"></div></div><span class="val">102%</span></div>' +
+      '<div class="p-row"><span class="lbl">Rosewood</span><div class="p-track"><div class="p-fill" style="width:88%; background:#38bdf8;"></div></div><span class="val">88%</span></div>' +
+      '<div class="p-row"><span class="lbl">Southport</span><div class="p-track"><div class="p-fill" style="width:104%; background:#2563eb;"></div></div><span class="val">104%</span></div>' +
+      '<div class="p-row"><span class="lbl">Hillcrest</span><div class="p-track"><div class="p-fill" style="width:79%; background:#67e8f9;"></div></div><span class="val">79%</span></div></div>' +
+      '<div class="panel" style="border-color:#dbeafe;"><table class="l-tbl">' +
+      '<tr><th>City</th><th>Trips</th><th>Trips/day</th><th>On-time</th><th>Status</th></tr>' +
+      '<tr><td>Harbor City</td><td>4,620</td><td>51</td><td>95.4%</td><td><span class="l-badge lb-green">On track</span></td></tr>' +
+      '<tr><td>Northgate</td><td>3,580</td><td>39</td><td>93.2%</td><td><span class="l-badge lb-amber">Watch</span></td></tr>' +
+      '<tr><td>Lakeview</td><td>3,120</td><td>34</td><td>94.8%</td><td><span class="l-badge lb-green">On track</span></td></tr>' +
+      '<tr><td>Hillcrest</td><td>1,240</td><td>14</td><td>89.6%</td><td><span class="l-badge lb-red">Below target</span></td></tr></table></div>';
+    return;
+  }
+  if (v === 'night') {
+    el.innerHTML =
+      '<div class="kpi-row">' +
+      '<div class="kpi" style="border-color:#dbeafe;"><div class="k">4,790</div><div class="l">Night trips</div><div class="d up">▲ 8.1%</div></div>' +
+      '<div class="kpi" style="border-color:#dbeafe;"><div class="k">92.3%</div><div class="l">Night on-time</div><div class="d down">▼ 1.2 pts</div></div>' +
+      '<div class="kpi" style="border-color:#dbeafe;"><div class="k">184</div><div class="l">Night drivers</div><div class="d up">▲ 11</div></div>' +
+      '<div class="kpi" style="border-color:#dbeafe;"><div class="k">7</div><div class="l">Safety alerts</div><div class="d down">▼ 3</div></div>' +
+      '</div>' +
+      '<div class="panel" style="border-color:#dbeafe;"><div class="ph">Night-shift share by hub</div>' +
+      '<div class="p-row"><span class="lbl">Harbor City</span><div class="p-track"><div class="p-fill" style="width:34%; background:#0b2545;"></div></div><span class="val">34%</span></div>' +
+      '<div class="p-row"><span class="lbl">Northgate</span><div class="p-track"><div class="p-fill" style="width:28%; background:#16337a;"></div></div><span class="val">28%</span></div>' +
+      '<div class="p-row"><span class="lbl">Lakeview</span><div class="p-track"><div class="p-fill" style="width:22%; background:#2563eb;"></div></div><span class="val">22%</span></div>' +
+      '<div class="p-row"><span class="lbl">Southport</span><div class="p-track"><div class="p-fill" style="width:18%; background:#0ea5e9;"></div></div><span class="val">18%</span></div></div>' +
+      '<div class="panel" style="border-color:#dbeafe;"><div class="ph">Auto-detected night shifts (from departure times)</div><table class="l-tbl">' +
+      '<tr><th>Shift</th><th>Departure window</th><th>Trips</th><th>Flag</th></tr>' +
+      '<tr><td>NS-01</td><td>21:00 – 01:00</td><td>1,920</td><td><span class="l-badge lb-blue">Night</span></td></tr>' +
+      '<tr><td>NS-02</td><td>01:00 – 05:00</td><td>1,050</td><td><span class="l-badge lb-blue">Late night</span></td></tr>' +
+      '<tr><td>SS-04</td><td>18:30 – 21:00</td><td>1,820</td><td><span class="l-badge lb-amber">Split</span></td></tr></table></div>';
+  }
+}
+
+/* ============ W6 — Fleet reports (multi-view) ============ */
+function w6View(v, btn){
+  document.querySelectorAll('#w6 .tab').forEach(function(b){ b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  var el = document.getElementById('w6view');
+  if (v === 'daily') {
+    el.innerHTML =
+      '<button class="btn sm" id="w6btn" onclick="w6Run()">Run daily report</button>' +
+      '<div class="log" id="w6log" style="margin-top:10px;">&gt; scheduler idle · last run completed 06:02</div>' +
+      '<table class="l-tbl" id="w6tbl" style="margin-top:10px; display:none;">' +
+      '<tr><th>Platform</th><th>Trips</th><th>Earnings</th><th>Online hrs</th><th>Status</th></tr>' +
+      '<tr><td>RideLink</td><td>142</td><td>1,864</td><td>38.5</td><td><span class="l-badge lb-green">OK</span></td></tr>' +
+      '<tr><td>SwiftCab</td><td>97</td><td>1,208</td><td>29.2</td><td><span class="l-badge lb-green">OK</span></td></tr>' +
+      '<tr><td>Combined</td><td>239</td><td>3,072</td><td>67.7</td><td><span class="l-badge lb-blue">Delivered</span></td></tr></table>' +
+      '<table class="l-tbl" id="w6tbl2" style="margin-top:10px; display:none;">' +
+      '<tr><th>Driver</th><th>Trips</th><th>Acceptance</th><th>Rating</th></tr>' +
+      '<tr><td>D-1042</td><td>31</td><td>94%</td><td>4.9</td></tr>' +
+      '<tr><td>D-1077</td><td>28</td><td>88%</td><td>4.7</td></tr>' +
+      '<tr><td>D-1103</td><td>24</td><td>91%</td><td>4.8</td></tr></table>';
+    return;
+  }
+  if (v === 'registry') {
+    el.innerHTML =
+      '<div class="panel"><div class="ph">Driver registry — Google Sheets mirror</div><table class="l-tbl">' +
+      '<tr><th>Driver ID</th><th>Platform</th><th>Joined</th><th>City</th><th>Status</th></tr>' +
+      '<tr><td>D-1103</td><td>RideLink</td><td>Today</td><td>Gulf Metro</td><td><span class="l-badge lb-green">NEW — auto-added</span></td></tr>' +
+      '<tr><td>D-1104</td><td>SwiftCab</td><td>Today</td><td>Gulf Metro</td><td><span class="l-badge lb-green">NEW — auto-added</span></td></tr>' +
+      '<tr><td>D-1077</td><td>RideLink</td><td>12 Aug</td><td>Gulf Metro</td><td><span class="l-badge lb-gray">Active</span></td></tr>' +
+      '<tr><td>D-1042</td><td>Both</td><td>03 Jul</td><td>Gulf Metro</td><td><span class="l-badge lb-gray">Active</span></td></tr>' +
+      '<tr><td>D-0981</td><td>SwiftCab</td><td>21 May</td><td>Gulf Metro</td><td><span class="l-badge lb-amber">Inactive 30d</span></td></tr>' +
+      '</table></div>' +
+      '<div class="panel"><div class="ph">Detection summary</div>' +
+      '<div class="p-row"><span class="lbl">Active drivers</span><div class="p-track"><div class="p-fill g" style="width:86%"></div></div><span class="val">142</span></div>' +
+      '<div class="p-row"><span class="lbl">New this month</span><div class="p-track"><div class="p-fill" style="width:24%"></div></div><span class="val">9</span></div>' +
+      '<div class="p-row"><span class="lbl">Dual-platform</span><div class="p-track"><div class="p-fill s" style="width:38%"></div></div><span class="val">31</span></div></div>';
+    return;
+  }
+  if (v === 'weekly') {
+    el.innerHTML =
+      '<div class="kpi-row">' +
+      '<div class="kpi"><div class="k">1,612</div><div class="l">Trips this week</div><div class="d up">▲ 4.4%</div></div>' +
+      '<div class="kpi"><div class="k">21,470</div><div class="l">Earnings / week</div><div class="d up">▲ 3.1%</div></div>' +
+      '<div class="kpi"><div class="k">4.8</div><div class="l">Avg rating</div><div class="d up">▲ 0.1</div></div>' +
+      '<div class="kpi"><div class="k">7 / 7</div><div class="l">Reports delivered</div><div class="d up">100%</div></div>' +
+      '</div>' +
+      '<div class="panel"><div class="ph">Trips per day — Mon to Sun</div>' +
+      '<div class="p-row"><span class="lbl">Mon</span><div class="p-track"><div class="p-fill" style="width:72%"></div></div><span class="val">218</span></div>' +
+      '<div class="p-row"><span class="lbl">Tue</span><div class="p-track"><div class="p-fill" style="width:78%"></div></div><span class="val">236</span></div>' +
+      '<div class="p-row"><span class="lbl">Wed</span><div class="p-track"><div class="p-fill" style="width:83%"></div></div><span class="val">251</span></div>' +
+      '<div class="p-row"><span class="lbl">Thu</span><div class="p-track"><div class="p-fill" style="width:88%"></div></div><span class="val">267</span></div>' +
+      '<div class="p-row"><span class="lbl">Fri</span><div class="p-track"><div class="p-fill" style="width:100%"></div></div><span class="val">304</span></div>' +
+      '<div class="p-row"><span class="lbl">Sat</span><div class="p-track"><div class="p-fill" style="width:92%"></div></div><span class="val">279</span></div>' +
+      '<div class="p-row"><span class="lbl">Sun</span><div class="p-track"><div class="p-fill" style="width:52%"></div></div><span class="val">157</span></div></div>';
+  }
+}
+
+/* ============ W10 — Marketing report (multi-view, real dark theme) ============ */
+function w10View(v, btn){
+  document.querySelectorAll('#w10 .tab').forEach(function(b){ b.classList.remove('active'); b.style.background = '#0f2a4d'; b.style.color = '#8ab4f8'; b.style.borderColor = '#1e3a5f'; });
+  if (btn) { btn.classList.add('active'); btn.style.background = '#0047AB'; btn.style.color = '#fff'; btn.style.borderColor = '#0047AB'; }
+  var el = document.getElementById('w10view');
+  var th = 'color:#8ab4f8; border-bottom-color:#0047AB;', td = 'color:#cfe0ff; border-bottom-color:#002B66;';
+  if (v === 'summary') {
+    el.innerHTML =
+      '<div style="background:#0047AB; color:#fff; font-size:10px; font-weight:800; letter-spacing:.12em; padding:7px 12px; border-radius:7px 7px 0 0;">MARKETING PERFORMANCE — EXECUTIVE SUMMARY</div>' +
+      '<table class="l-tbl" style="background:#001B3D;">' +
+      '<tr><th style="' + th + '">Metric</th><th style="' + th + '">May</th><th style="' + th + '">Jun</th><th style="' + th + '">Δ</th></tr>' +
+      '<tr><td style="' + td + '">Marketing spend</td><td style="' + td + '">48,200</td><td style="' + td + '">51,000</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-amber">+5.8%</span></td></tr>' +
+      '<tr><td style="' + td + '">Leads generated</td><td style="' + td + '">1,145</td><td style="' + td + '">1,392</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-green">+21.6%</span></td></tr>' +
+      '<tr><td style="' + td + '">Cost per lead</td><td style="' + td + '">42.10</td><td style="' + td + '">36.64</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-green">−13.0%</span></td></tr>' +
+      '<tr><td style="' + td + '">Qualified opportunities</td><td style="' + td + '">186</td><td style="' + td + '">241</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-green">+29.6%</span></td></tr>' +
+      '<tr><td style="' + td + '">Won accounts</td><td style="' + td + '">23</td><td style="' + td + '">19</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-red">−17.4%</span></td></tr>' +
+      '<tr><td style="color:#cfe0ff;">Revenue influenced</td><td style="color:#cfe0ff;">612,000</td><td style="color:#cfe0ff;">704,000</td><td><span class="l-badge lb-green">+15.0%</span></td></tr></table>';
+    return;
+  }
+  if (v === 'channels') {
+    el.innerHTML =
+      '<div style="background:#0047AB; color:#fff; font-size:10px; font-weight:800; letter-spacing:.12em; padding:7px 12px; border-radius:7px 7px 0 0;">CHANNEL BREAKDOWN — JUN 2026</div>' +
+      '<table class="l-tbl" style="background:#001B3D;">' +
+      '<tr><th style="' + th + '">Channel</th><th style="' + th + '">Spend</th><th style="' + th + '">Leads</th><th style="' + th + '">CPL</th><th style="' + th + '">Conv</th></tr>' +
+      '<tr><td style="' + td + '">Paid search</td><td style="' + td + '">18,400</td><td style="' + td + '">512</td><td style="' + td + '">35.9</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-green">9.8%</span></td></tr>' +
+      '<tr><td style="' + td + '">Local listings</td><td style="' + td + '">6,200</td><td style="' + td + '">298</td><td style="' + td + '">20.8</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-green">12.4%</span></td></tr>' +
+      '<tr><td style="' + td + '">Email campaigns</td><td style="' + td + '">3,100</td><td style="' + td + '">214</td><td style="' + td + '">14.5</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-green">11.2%</span></td></tr>' +
+      '<tr><td style="' + td + '">Social</td><td style="' + td + '">12,800</td><td style="' + td + '">246</td><td style="' + td + '">52.0</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-red">4.1%</span></td></tr>' +
+      '<tr><td style="color:#cfe0ff;">Referrals</td><td style="color:#cfe0ff;">10,500</td><td style="color:#cfe0ff;">122</td><td style="color:#cfe0ff;">86.1</td><td><span class="l-badge lb-green">18.0%</span></td></tr></table>' +
+      '<table class="l-tbl" style="background:#001B3D; margin-top:8px;"><tr><td style="' + td + '">Share of spend</td><td style="' + td + '"><div class="p-track" style="background:#0f2a4d;"><div class="p-fill" style="width:36%; background:#38bdf8;"></div></div></td><td style="' + td + '">search 36% · social 25% · listings 12%</td></tr></table>';
+    return;
+  }
+  if (v === 'roi') {
+    el.innerHTML =
+      '<div style="background:#0047AB; color:#fff; font-size:10px; font-weight:800; letter-spacing:.12em; padding:7px 12px; border-radius:7px 7px 0 0;">ROI &amp; EFFICIENCY — AUTO-CALCULATED</div>' +
+      '<table class="l-tbl" style="background:#001B3D;">' +
+      '<tr><th style="' + th + '">Metric</th><th style="' + th + '">May</th><th style="' + th + '">Jun</th><th style="' + th + '">Δ</th></tr>' +
+      '<tr><td style="' + td + '">Revenue influenced</td><td style="' + td + '">612,000</td><td style="' + td + '">704,000</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-green">+15.0%</span></td></tr>' +
+      '<tr><td style="' + td + '">Marketing spend</td><td style="' + td + '">48,200</td><td style="' + td + '">51,000</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-amber">+5.8%</span></td></tr>' +
+      '<tr><td style="' + td + '">ROI multiple</td><td style="' + td + '">12.7×</td><td style="' + td + '">13.8×</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-green">+1.1</span></td></tr>' +
+      '<tr><td style="' + td + '">Cost per won account</td><td style="' + td + '">2,096</td><td style="' + td + '">2,684</td><td style="border-bottom-color:#002B66;"><span class="l-badge lb-red">+28%</span></td></tr>' +
+      '<tr><td style="color:#cfe0ff;">Payback window</td><td style="color:#cfe0ff;">18 days</td><td style="color:#cfe0ff;">15 days</td><td><span class="l-badge lb-green">−3 days</span></td></tr></table>' +
+      '<table class="l-tbl" style="background:#001B3D; margin-top:8px;"><tr><td style="' + td + '">ROI trend</td><td style="' + td + '"><div class="p-track" style="background:#0f2a4d;"><div class="p-fill" style="width:82%; background:#38bdf8;"></div></div></td><td style="' + td + '">Jan 9.1× → Jun 13.8×</td></tr></table>';
+  }
+}
+
+/* ============ INIT ============ */
+hydrateMail();
+document.querySelector('#crdSide .crd-item').click();
+w2View('pipeline', document.querySelector('#w2 .tab'));
+w3Filter('all', document.querySelector('#w3 .chip'));
+w5View('shifts', document.querySelector('#w5 .tab'));
+w6View('daily', document.querySelector('#w6 .tab'));
+w10View('summary', document.querySelector('#w10 .tab'));
+w8Slice('60', document.getElementById('w8b30'));
+w11Calc();
+if (location.hash && /^#case\d+$/.test(location.hash)) openProject(location.hash.slice(1));
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65a34e66c72f507',t:'MTc5NjU0ODc0Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65a34e66c72f507',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
